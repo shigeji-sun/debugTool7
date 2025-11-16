@@ -11,3 +11,5 @@
 # │   │       ├─ fileInput_module.R
 # │   │       ├─ debug_module.R
 # │   │       └─ oscillator_module.R
+  └─ tests/test-data/
+      └─ sample.csv

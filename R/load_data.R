@@ -1,55 +1,62 @@
 #C:/Users/user/Desktop/test7/debugTool7/R/load_data.R
-# C:/Users/user/Desktop/test7/debugTool7/
-#   ├─ R/
-#   │   └─ load_data.R        ← CSV 読み込み関数
-# ├─ tests/test-data/
-#   │   └─ sample.csv         ← 読み込む CSV
-# └─ inst/shiny/
-#   └─ app.R              ← Shiny アプリ本体
+# C:/Users/user/Desktop/test7/DebugTool7/
+# ├─ app.R
+# ├─ R/
+# │   ├─ load_data.R
+# │   ├─ plotting.R
+# │   ├─ stats.R
+# │   └─ utils.R
+# ├─ modules/
+# │   ├─ fileInput_module.R
+# │   ├─ plot_module.R
+# │   ├─ oscillator_module.R
+# │   └─ debug_module.R
+# └─ tests/test-data/
+#   └─ sample.csv
+
 # 
 # R/load_data.R
+library(dplyr)
+library(lubridate)
 
-# CSV読み込み + 日本語列対応 + datetime生成
-load_csv_data <- function(filename) {
-  filepath <- file.path("C:/Users/user/Desktop/test7/debugTool7/tests/test-data", filename)
+load_data <- function(file_path, round_unit = NULL) {
+  if (!file.exists(file_path)) stop("File not found: ", file_path)
   
-  if (!file.exists(filepath)) {
-    stop(paste("CSVファイルが存在しません:", filepath))
+  df <- read.csv(file_path, stringsAsFactors = FALSE)
+  
+  # 列名変換
+  col_map <- c(
+    "日付"="Date","時間"="Time",
+    "始値"="Open","高値"="High","安値"="Low","終値"="Close","出来高"="Volume"
+  )
+  names(df) <- ifelse(names(df) %in% names(col_map), col_map[names(df)], names(df))
+  
+  # datetime列
+  if (all(c("Date","Time") %in% names(df))) {
+    df$datetime <- ymd_hms(paste(df$Date, df$Time))
+  } else if ("datetime" %in% names(df)) {
+    df$datetime <- ymd_hms(df$datetime)
+  } else stop("No datetime columns found")
+  
+  # 数値列
+  num_cols <- c("Open","High","Low","Close","Volume")
+  for (col in num_cols) if(col %in% names(df)) df[[col]] <- as.numeric(df[[col]])
+  
+  # 丸め単位
+  if(!is.null(round_unit) && round_unit != "なし") {
+    df <- df %>%
+      mutate(datetime = floor_date(datetime, unit = round_unit)) %>%
+      group_by(datetime) %>%
+      summarise(
+        Open = first(Open),
+        High = max(High, na.rm=TRUE),
+        Low = min(Low, na.rm=TRUE),
+        Close = last(Close),
+        Volume = sum(Volume, na.rm=TRUE),
+        .groups = "drop"
+      )
   }
   
-  # 文字コード対策（Excel保存などShift-JISの可能性も考慮）
-  data <- tryCatch({
-    read.csv(filepath, fileEncoding = "UTF-8", stringsAsFactors = FALSE)
-  }, error = function(e) {
-    read.csv(filepath, fileEncoding = "CP932", stringsAsFactors = FALSE)
-  })
-  
-  # --- 列名の統一（日本語を英語に変換）---
-  names(data) <- trimws(names(data))
-  names(data) <- gsub("日付", "Date", names(data))
-  names(data) <- gsub("時間", "Time", names(data))
-  names(data) <- gsub("始値", "Open", names(data))
-  names(data) <- gsub("高値", "High", names(data))
-  names(data) <- gsub("安値", "Low", names(data))
-  names(data) <- gsub("終値", "Close", names(data))
-  names(data) <- gsub("出来高", "Volume", names(data))
-  
-  # --- datetime列を作成 ---
-  if (all(c("Date", "Time") %in% names(data))) {
-    data$datetime <- as.POSIXct(paste(data$Date, data$Time), tz = "UTC")
-  } else if ("Date" %in% names(data)) {
-    data$datetime <- as.POSIXct(data$Date, tz = "UTC")
-  } else {
-    # fallback: 行番号で代用
-    data$datetime <- seq_len(nrow(data))
-  }
-  
-  # 列の並びを整える
-  col_order <- c("datetime", "Open", "High", "Low", "Close", "Volume")
-  existing <- col_order[col_order %in% names(data)]
-  data <- data[, unique(c(existing, names(data)))]  # 既存 + その他
-  
-  return(data)
+  return(df)
 }
-
 
