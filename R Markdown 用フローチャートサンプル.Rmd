@@ -1,0 +1,76 @@
+---
+title: "R Markdown 用フローチャートサンプル"
+output: html_document
+date: "2025-11-12"
+---
+
+```{r , R Markdown 用フローチャートサンプル}
+#renv::install("DiagrammeR")  # 未インストールの場合のみ
+# 必要パッケージ
+library(shiny)
+library(DiagrammeR)
+
+# UI 定義 --------------------------------------------------------------
+ui <- fluidPage(
+  titlePanel("📘 DebugTool4 ヘルプビューア"),
+
+  # タブレイアウト
+  tabsetPanel(
+    tabPanel("メイン機能",
+             h4("ここにメインアプリ本体のUIを配置")),
+    
+    tabPanel("フローチャート",
+             br(),
+             h4("アプリ全体の処理フロー図"),
+             grVizOutput("flowchart", height = "600px")),
+    
+    tabPanel("About / ヘルプ",
+             h4("開発者向けヘルプ・仕様書などをここに記述"))
+  )
+)
+
+# サーバー処理 ----------------------------------------------------------
+server <- function(input, output, session) {
+
+  # DiagrammeR フローチャート生成
+  output$flowchart <- renderGrViz({
+    grViz("
+    digraph flowchart {
+      graph [layout = dot, rankdir = TB]
+
+      node [
+        shape = rectangle,
+        style = filled,
+        fillcolor = '#E3F2FD',
+        fontcolor = '#0D47A1',
+        fontsize = 12,
+        width = 2.8,
+        penwidth = 1.2,
+        color = '#64B5F6'
+      ]
+
+      A [label = '1️⃣ データ読込 (.rds / csv)']
+      B [label = '2️⃣ テクニカル指標計算\\n(RSI, MACDなど)']
+      C [label = '3️⃣ 可視化\\n(ローソク足 + 背景強調)']
+      D [label = '4️⃣ Shiny画面表示\\n+ PNG保存機能']
+      E [label = '5️⃣ コード整形 / テスト\\n(lintr, styler, testthat)']
+      F [label = '6️⃣ Rパッケージ構築\\n(devtools::document, load_all)']
+
+      edge [
+        color = '#1E88E5',
+        penwidth = 1.4,
+        arrowhead = vee
+      ]
+
+      A -> B -> C -> D -> E -> F
+    }
+    ")
+  })
+}
+
+# アプリ起動 ------------------------------------------------------------
+shinyApp(ui, server)
+
+
+```
+
