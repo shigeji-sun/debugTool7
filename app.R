@@ -1,14 +1,17 @@
 #C:/Users/user/Desktop/test7/debugTool7/inst/shiny/app.R
 library(shiny)
 library(plotly)
-source("R/load_data.R")
-source("R/plotting.R")
-source("R/stats.R")
-source("R/utils.R")
-source("modules/fileInput_module.R")
-source("modules/plot_module.R")
-source("modules/oscillator_module.R")
-source("modules/debug_module.R")
+# R フォルダ
+source("../../R/load_data.R")
+source("../../R/plotting.R")
+source("../../R/stats.R")
+source("../../R/utils.R")
+
+# modules フォルダ
+source("../../modules/fileInput_module.R")
+source("../../modules/plot_module.R")
+source("../../modules/oscillator_module.R")
+source("../../modules/debug_module.R")
 
 ui <- fluidPage(
   titlePanel("汎用 Shiny データ解析"),
