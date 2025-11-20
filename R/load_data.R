@@ -12,18 +12,16 @@
 # │   ├─ oscillator_module.R
 # │   └─ debug_module.R
 # └─ tests/test-data/
-#   └─ 任意のCSV
+#   └─ sample.csv  # 実際の時系列データ
 
 
-# 
-# R/load_data.R
 library(dplyr)
 library(lubridate)
 
-load_data <- function(file_path, round_unit = NULL) {
+load_data <- function(file_path, round_unit=NULL) {
   if (!file.exists(file_path)) stop("File not found: ", file_path)
   
-  df <- read.csv(file_path, stringsAsFactors = FALSE)
+  df <- read.csv(file_path, stringsAsFactors=FALSE)
   
   col_map <- c(
     "日付"="Date","時間"="Time",
@@ -40,20 +38,17 @@ load_data <- function(file_path, round_unit = NULL) {
   num_cols <- c("Open","High","Low","Close","Volume")
   for (col in num_cols) if (col %in% names(df)) df[[col]] <- as.numeric(df[[col]])
   
-  if (!is.null(round_unit) && round_unit != "なし") {
+  if (!is.null(round_unit)) {
     df <- df %>%
-      mutate(datetime = floor_date(datetime, unit = round_unit)) %>%
+      mutate(datetime=floor_date(datetime, unit=round_unit)) %>%
       group_by(datetime) %>%
-      summarise(
-        Open = first(Open),
-        High = max(High, na.rm=TRUE),
-        Low = min(Low, na.rm=TRUE),
-        Close = last(Close),
-        Volume = sum(Volume, na.rm=TRUE),
-        .groups = "drop"
-      )
+      summarise(Open=first(Open),
+                High=max(High, na.rm=TRUE),
+                Low=min(Low, na.rm=TRUE),
+                Close=last(Close),
+                Volume=sum(Volume, na.rm=TRUE),
+                .groups="drop")
   }
-  
   return(df)
 }
 
