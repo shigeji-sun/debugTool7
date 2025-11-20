@@ -1,27 +1,29 @@
 #C:/Users/user/Desktop/test7/debugTool7/R/load_data.R
+#ディレクトリ構成（最終版） 
 # DebugTool7/
 # ├─ app.R
 # ├─ R/
-#   │   ├─ load_data.R
-# │   ├─ plotting.R
-# │   ├─ stats.R
-# │   └─ utils.R
+# │  ├─ load_data.R
+# │  ├─ plotting.R
+# │  ├─ stats.R
+# │  └─ utils.R
 # ├─ modules/
-#   │   ├─ fileInput_module.R
-# │   ├─ plot_module.R
-# │   ├─ oscillator_module.R
-# │   └─ debug_module.R
-# └─ tests/test-data/
-#   └─ sample.csv  # 実際の時系列データ
+# │  ├─ fileInput_module.R
+# │  ├─ plot_module.R
+# │  ├─ oscillator_module.R
+# │  └─ debug_module.R
+# ├─ tests/test-data/
+# │  └─ （各CSVデータ）
+# └─ debug7.Rproj
 
 
 library(dplyr)
 library(lubridate)
 
-load_data <- function(file_path, round_unit=NULL) {
+load_data <- function(file_path, round_unit = NULL) {
   if (!file.exists(file_path)) stop("File not found: ", file_path)
   
-  df <- read.csv(file_path, stringsAsFactors=FALSE)
+  df <- read.csv(file_path, stringsAsFactors = FALSE)
   
   col_map <- c(
     "日付"="Date","時間"="Time",
@@ -40,15 +42,20 @@ load_data <- function(file_path, round_unit=NULL) {
   
   if (!is.null(round_unit)) {
     df <- df %>%
-      mutate(datetime=floor_date(datetime, unit=round_unit)) %>%
+      mutate(datetime = floor_date(datetime, unit = round_unit)) %>%
       group_by(datetime) %>%
-      summarise(Open=first(Open),
-                High=max(High, na.rm=TRUE),
-                Low=min(Low, na.rm=TRUE),
-                Close=last(Close),
-                Volume=sum(Volume, na.rm=TRUE),
-                .groups="drop")
+      summarise(
+        Open = first(Open),
+        High = max(High, na.rm=TRUE),
+        Low = min(Low, na.rm=TRUE),
+        Close = last(Close),
+        Volume = sum(Volume, na.rm=TRUE),
+        .groups = "drop"
+      )
   }
+  
   return(df)
 }
+
+
 

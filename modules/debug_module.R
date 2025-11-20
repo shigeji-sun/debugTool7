@@ -2,17 +2,13 @@
 
 library(shiny)
 
-debugModuleServer <- function(input, output, session, df_reactive, items=NULL) {
+debugModuleServer <- function(input, output, session, df_reactive) {
   output$debug_output <- renderTable({
     df <- df_reactive()
     req(df)
-    
-    if (is.null(items)) {
-      df  # 全項目表示
-    } else {
-      df[, items, drop=FALSE]
-    }
+    df
   })
 }
+
 
 

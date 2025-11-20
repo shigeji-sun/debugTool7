@@ -5,10 +5,9 @@ library(plotly)
 library(TTR)
 
 oscillatorModuleServer <- function(input, output, session, df_reactive, osc_name) {
-  output$osc_output <- renderPlotly({
+  output$plot <- renderPlotly({
     df <- df_reactive()
     req(df)
-    
     y <- df$Close
     dt <- df$datetime
     
@@ -21,8 +20,7 @@ oscillatorModuleServer <- function(input, output, session, df_reactive, osc_name
                      stop("Unknown oscillator")
     )
     
-    # 細線・透明度高で描画
     plot_ly(df_osc, x=~datetime, y=~value, type='scatter', mode='lines',
-            line=list(color='rgba(255,165,0,0.6)', width=1))
+            line=list(width=1, color='rgba(255,140,0,0.5)'))
   })
 }

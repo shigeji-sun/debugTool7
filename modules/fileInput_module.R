@@ -1,10 +1,10 @@
 #C:/Users/user/Desktop/test7/debugTool7/modules/fileInput_module.R
-
 library(shiny)
+source("R/load_data.R")
 
 fileInputUI <- function(id) {
   ns <- NS(id)
-  fileInput(ns("file"), "CSVファイルを選択", accept=".csv")
+  fileInput(ns("file"), "CSVファイル選択", accept=".csv")
 }
 
 fileInputServer <- function(input, output, session) {
@@ -13,5 +13,6 @@ fileInputServer <- function(input, output, session) {
     load_data(input$file$datapath)
   })
 }
+
 
 
