@@ -29,45 +29,59 @@
 library(shiny)
 library(plotly)
 
-# R/内スクリプトを直下参照
 source("R/load_data.R")
 source("R/plotting.R")
-source("R/stats.R")
-source("R/utils.R")
-
-# modules/内スクリプトを直下参照
 source("modules/fileInput_module.R")
 source("modules/plot_module.R")
 source("modules/oscillator_module.R")
 source("modules/debug_module.R")
 
 ui <- fluidPage(
-  titlePanel("汎用 Shiny データ解析（ローソク足＋オシレータ）"),
+  titlePanel("DebugTool7: 丸め単位＋複数オシレータ＋ローソク足"),
   sidebarLayout(
     sidebarPanel(
       fileInputUI("csv_file_module"),
-      selectInput("round_unit","丸め単位",choices=c("なし","1 min","5 min","15 min","30 min","45 min","60 min"), selected="5 min"),
-      selectInput("oscillator","オシレータ",choices=c("RSI","MACD","Stochastic","CCI","Williams %R"), selected="RSI")
+      selectInput("round_unit","丸め単位",
+                  choices=c("なし","1 min","5 min","15 min","30 min","60 min"), selected="なし"),
+      checkboxGroupInput("oscillator","表示オシレータ",
+                         choices=c("RSI","MACD","Stochastic","CCI","Williams %R"),
+                         selected=c("RSI")),
+      actionButton("update_btn","グラフ更新")
     ),
     mainPanel(
-      plotlyOutput("ohlc_plot"),
-      plotlyOutput("osc_plot"),
+      plotlyOutput("plot_output"),
+      uiOutput("osc_output_ui"),
       tableOutput("debug_output")
     )
   )
 )
 
 server <- function(input, output, session) {
-  df <- callModule(fileInputServer, "csv_file_module")
+  df <- callModule(fileInputServer,"csv_file_module")
   
-  # ローソク足プロット
-  callModule(plotModuleServer, "ohlc_plot", df, y_col=NULL, round_unit=input$round_unit)
-  
-  # オシレータプロット
-  callModule(oscillatorModuleServer, "osc_plot", df, osc_name=input$oscillator)
-  
-  # デバッグ用テーブル（全項目表示）
-  callModule(debugModuleServer, "debug_output", df, items=NULL)
+  observeEvent(input$update_btn,{
+    df_processed <- df()
+    req(df_processed)
+    unit <- if(input$round_unit=="なし") NULL else input$round_unit
+    if(!is.null(unit)) df_processed <- load_data(df_processed, round_unit = unit)
+    
+    callModule(plotModuleServer,"plot_output",reactive(df_processed))
+    
+    output$osc_output_ui <- renderUI({
+      osc_list <- input$oscillator
+      if(length(osc_list)==0) return(NULL)
+      lapply(seq_along(osc_list), function(i){
+        plotlyOutput(paste0("osc_output_",i))
+      })
+    })
+    
+    lapply(seq_along(input$oscillator), function(i){
+      callModule(oscillatorModuleServer, paste0("osc_output_",i),
+                 reactive(df_processed), input$oscillator[i])
+    })
+    
+    callModule(debugModuleServer,"debug_output",reactive(df_processed))
+  })
 }
 
 shinyApp(ui, server)
