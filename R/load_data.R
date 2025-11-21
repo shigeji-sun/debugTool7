@@ -56,6 +56,20 @@ load_data <- function(file_path, round_unit = NULL) {
   
   return(df)
 }
+round_data <- function(df, round_unit=NULL) {
+  if (is.null(round_unit)) return(df)
+  df %>%
+    mutate(datetime = floor_date(datetime, unit = round_unit)) %>%
+    group_by(datetime) %>%
+    summarise(
+      Open = first(Open),
+      High = max(High, na.rm=TRUE),
+      Low = min(Low, na.rm=TRUE),
+      Close = last(Close),
+      Volume = sum(Volume, na.rm=TRUE),
+      .groups = "drop"
+    )
+}
 
 
 

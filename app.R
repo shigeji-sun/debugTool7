@@ -62,8 +62,8 @@ server <- function(input, output, session) {
   observeEvent(input$update_btn,{
     df_processed <- df()
     req(df_processed)
-    unit <- if(input$round_unit=="なし") NULL else input$round_unit
-    if(!is.null(unit)) df_processed <- load_data(df_processed, round_unit = unit)
+    unit <- if (input$round_unit == "なし") NULL else input$round_unit
+    df_processed <- round_data(df_processed, unit)
     
     callModule(plotModuleServer,"plot_output",reactive(df_processed))
     
