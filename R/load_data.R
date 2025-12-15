@@ -8,7 +8,7 @@
 # │  ├─ stats.R
 # │  └─ utils.R
 # ├─ modules/
-# │  ├─ fileInput_module.R
+# │  ├─ fileInput_module.R４のファイルはR
 # │  ├─ plot_module.R
 # │  ├─ oscillator_module.R
 # │  └─ debug_module.R

@@ -311,115 +311,121 @@
 ###############################################################################
 # 先ほどの軽量サンプルに モジュールと R スクリプトを組み込んで、本物の CSV データを読み込める形に拡張 した
 ###############################################################################
-# C:/Users/user/Desktop/test7/debugTool7/
-#   ├─ R/
-#   │   └─ load_data.R        ← CSV 読み込み関数
-# ├─ tests/test-data/
-#   │   └─ sample.csv         ← 読み込む CSV
-# └─ inst/shiny/
-#   └─ app.R              ← Shiny アプリ本体
+#C:/Users/user/Desktop/test7/debugTool7/
+# │
+# ├─ DebugTool7_FullRecord.R         ←★ 新規追加：今回の統合記録スクリプト
+# │
+# ├─ app.R                           ← Shiny本体（UI + Server）
+# │
+# ├─ R/                              ← R関数群フォルダ
+# │   ├─ load_data.R                 ← CSV読み込み＋丸め処理
+# │   ├─ plotting.R                  ← ローソク足描画
+# │   ├─ stats.R                     ← サマリー統計関数
+# │   └─ utils.R                     ← 補助関数（日時整形など）
+# │
+# ├─ modules/                        ← Shinyモジュール群
+# │   ├─ fileInput_module.R          ← ファイル選択UI + 読込処理
+# │   ├─ plot_module.R               ← ローソク足描画
+# │   ├─ oscillator_module.R         ← オシレータ群描画
+# │   └─ debug_module.R              ← デバッグテーブル表示
+# │
+# ├─ tests/                          ← 検証・データフォルダ
+# │   └─ test-data/                  ← サンプルデータ置場
+# │       ├─ 1min.csv
+# │       ├─ 5min.csv
+# │       ├─ 10min.csv
+# │       └─ ...
+# │
+# ├─ .Rprojファイルなど（任意）
+# │   ├─ debugTool7.Rproj            ← RStudioプロジェクトファイル
+# │   ├─ .gitignore / .history       ← バージョン管理関連（任意）
+# │
+# └─ docs/（任意）                  ← ログや追加ドキュメント保存用（必要時）
+# └─ DebugTool7_FullRecord_2025-12-11.R  ← 過去履歴を保存する場合
+
 
 #コンソールにて実行　　shiny::runApp("inst/shiny")
+# 【階層構成のポイント】
+# 区分	目的	特徴
+# DebugTool7_FullRecord.R	全体記録用（提案B形式）	質疑・解説・コードを1つに統合。実行も可能。
+# app.R	メインアプリ起動	ShinyアプリのUI／サーバー呼出し部。
+# R/	関数群	データ処理やグラフ作成などロジックを分離管理。
+# modules/	モジュール群	ファイル選択、プロット、オシレータなど機能別。
+# tests/test-data/	検証用データ	1分足〜10分足などのCSV／XLSX。
+# docs/	任意	将来的にバージョン履歴やメモを保存。
+# 【運用イメージ】
+# 
+# app.R … 実際に shiny::runApp() で起動するメイン。
+# 
+# R/ + modules/ … 実装の中身を構成。
+# 
+# DebugTool7_FullRecord.R …
+# 
+# 開発メモ・Q&A・実装内容をすべて統合した「仕様書兼ソースアーカイブ」。
+# 
+# コードを直接実行して動作検証も可能。
+# 
+# コメントをたどることで開発経緯を追跡できる。
+# 
+# 【推奨運用】
+# 
+# DebugTool7_FullRecord.R は「現場ノート／履歴台帳」的に運用。
+# 
+# 将来「DebugTool8」「DebugTool7_patch1」など新バージョンを作る場合は、
+# 同ファイルを複製して日付付きで保存：
+# 
+# docs/DebugTool7_FullRecord_2026-01-05.R
+# 
+# 
+# R/ と modules/ の中身は常に最新安定版だけを置く。
+# 
+# ご希望があれば、
+# この階層図を RStudioのコメント形式で直接 .R に挿入できる図解コメントブロック
+# （#で整形された階層ツリー）として出力します。
 
-# app.R
+
 
 library(shiny)
-library(dplyr)
-library(lubridate)
-library(plotly)
-library(TTR)
+source("modules/fileInput_module.R")
+source("modules/plot_module.R")
+source("modules/oscillator_module.R")
+source("modules/debug_module.R")
 
 ui <- fluidPage(
-  titlePanel("ローソク足＆RSI表示 (10分足対応)"),
-  
+  titlePanel("DebugTool7 完全版"),
   sidebarLayout(
     sidebarPanel(
-      fileInput("csv_file", "CSVファイルを選択", accept = c(".csv")),
-      numericInput("rsi_period", "RSI期間", value = 14, min = 1),
-      numericInput("update_sec", "更新間隔 (秒)", value = 60, min = 10)
+      fileInputUI("file_module"),
+      selectInput("round_unit", "丸め単位",
+                  choices=c("なし","1 min","5 min","15 min","30 min","45 min","60 min"),
+                  selected="5 min"),
+      checkboxGroupInput("oscillator", "表示オシレータ",
+                         choices=c("RSI","MACD","Stochastic","CCI","Williams %R"),
+                         selected=c("RSI","MACD"))
     ),
-    
     mainPanel(
-      plotlyOutput("candle_plot"),
-      plotlyOutput("rsi_plot")
+      plotlyOutput("plot_output"),
+      plotlyOutput("osc_output"),
+      tableOutput("debug_output")
     )
   )
 )
 
 server <- function(input, output, session) {
-  
-  # CSV読み込み・列名変換
-  raw_data <- reactive({
-    req(input$csv_file)
-    df <- read.csv(input$csv_file$datapath, stringsAsFactors = FALSE)
-    
-    # 日本語列名を英語に変換
-    if(all(c("始値","高値","安値","終値","出来高") %in% names(df))){
-      names(df)[names(df)=="始値"] <- "Open"
-      names(df)[names(df)=="高値"] <- "High"
-      names(df)[names(df)=="安値"] <- "Low"
-      names(df)[names(df)=="終値"] <- "Close"
-      names(df)[names(df)=="出来高"] <- "Volume"
-    }
-    
-    # datetime 列作成
-    if(all(c("日付","時間") %in% names(df))){
-      df$datetime <- as.POSIXct(paste(df$日付, df$時間), format="%Y-%m-%d %H:%M", tz="UTC")
-    } else if("datetime" %in% names(df)) {
-      df$datetime <- as.POSIXct(df$datetime, tz="UTC")
-    } else {
-      stop("日付/時間列またはdatetime列が必要です")
-    }
-    
-    df <- df %>% select(datetime, Open, High, Low, Close, Volume)
-    return(df)
-  })
-  
-  # データを10分足に集約
-  candle_data <- reactive({
-    df <- raw_data()
-    
-    df_10min <- df %>%
-      mutate(datetime_10min = floor_date(datetime, "10 minutes")) %>%
-      group_by(datetime_10min) %>%
-      summarise(
-        Open = first(Open),
-        High = max(High),
-        Low = min(Low),
-        Close = last(Close),
-        Volume = sum(Volume),
-        .groups = "drop"
-      )
-    
-    df_10min
-  })
-  
-  # 自動更新タイマー
-  autoInvalidate <- reactiveTimer(1000 * isolate(input$update_sec))
-  
-  # ローソク足チャート
-  output$candle_plot <- renderPlotly({
-    autoInvalidate()
-    df <- candle_data()
-    
-    plot_ly(df, x = ~datetime_10min, type="candlestick",
-            open = ~Open, high = ~High, low = ~Low, close = ~Close) %>%
-      layout(title = "10分足ローソク足",
-             xaxis = list(title="時間"),
-             yaxis = list(title="価格"))
-  })
-  
-  # RSIチャート
-  output$rsi_plot <- renderPlotly({
-    autoInvalidate()
-    df <- candle_data()
-    rsi <- RSI(df$Close, n = input$rsi_period)
-    
-    plot_ly(x = df$datetime_10min, y = rsi, type = "scatter", mode = "lines") %>%
-      layout(title = paste0("RSI (", input$rsi_period, "期間)"),
-             xaxis = list(title="時間"),
-             yaxis = list(title="RSI"))
-  })
+  df <- callModule(fileInputServer, "file_module")
+  callModule(plotModuleServer, "plot_output", df)
+  callModule(oscillatorModuleServer, "osc_output", df, reactive(input$oscillator))
+  callModule(debugModuleServer, "debug_output", df)
 }
 
 shinyApp(ui, server)
+
+# > shiny::runApp("inst/shiny")
+# 要求されたパッケージ shiny をロード中です
+# 警告: パッケージ ‘shiny’ はバージョン 4.5.2 の R の下で造られました
+# Warning in ..stacktraceon..({ : 複数の app.R が見つかりました。先頭のファイルを使用します。
+#   最新の app.R を inst/shiny にコピーしました。
+#   Warning in file(filename, "r", encoding = encoding) :
+#     ファイル 'modules/fileInput_module.R' を開くことができません: No such file or directory
+#   file(filename, "r", encoding = encoding) でエラー: 
+#     コネクションを開くことができません
