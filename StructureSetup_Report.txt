@@ -721,3 +721,134 @@ C:.
 今後の推奨手順: DebugTool7_FullRecord.R に記録を追記
 ------------------------------------------------------------
 
+
+============================================================
+DebugTool7 StructureSetup_v2.1 実行ログ
+実行日時: 2025-12-26 17:58:58.987329 
+作業ディレクトリ: C:/Users/user/Desktop/test7/debugTool7 
+
+▼ 階層構造:
+フォルダー パスの一覧:  ボリューム Windows
+ボリューム シリアル番号は D2DF-9D67 です
+C:.
+|   .gitignore
+|   .Rhistory
+|   app.R
+|   Cleanup_Report.txt
+|   copy_and_check.R
+|   copy_and_check_run.R
+|   debug7.Rproj
+|   DebugTool7_Cleanup.-old R
+|   DebugTool7_Cleanup.R
+|   DebugTool7_FullRecord.R
+|   DebugTool7_FullRecord_Lite.R
+|   DebugTool7_RunReport.txt
+|   DebugTool7_StructureCheck.R
+|   DebugTool7_StructureSetup_v2.R
+|   debugTool7_VersionPolicy.R
+|   R Markdown 用フローチャートサンプル.Rmd
+|   StructureSetup_Report.txt
+|   ディレクトリ構成（完全版）.R
+|   
++---inst
++---modules
+|       debug_module.R
+|       fileInput_module.R
+|       oscillator_module.R
+|       plot_module.R
+|       
++---R
+|       load_data.R
+|       load_data_old.R
+|       plotting.R
+|       plotting_old.R
+|       stats.R
+|       stats_old.R
+|       utils.R
+|       utils_old.R
+|       
+\---tests
+    \---test-data
+            10min.csv
+            15min.csv
+            1min.csv
+            20min.csv
+            30min.csv
+            3min.csv
+            5min.csv
+            60min.csv
+            N225f_2021.xlsx
+             
+
+▼ ファイル存在チェック結果:
+すべての必須ファイルが存在します。
+
+▼ UTF-8 再保存処理ログ:
+全ファイルのUTF-8再保存が成功しました。
+
+▼ Shiny 起動試行結果:
+Shiny構文チェックに成功しました（起動確認OK）。
+
+------------------------------------------------------------
+DebugTool7 StructureSetup_v2 完了レポート
+実行日時: 2025-12-26 17:58:59.048949 
+解析対象ディレクトリ: C:/Users/user/Desktop/test7/debugTool7 
+ファイル構成: 正常 
+UTF-8整合: 正常 
+Shiny構文: 正常 
+
+解析対象階層:
+フォルダー パスの一覧:  ボリューム Windows
+ボリューム シリアル番号は D2DF-9D67 です
+C:.
+|   .gitignore
+|   .Rhistory
+|   app.R
+|   Cleanup_Report.txt
+|   copy_and_check.R
+|   copy_and_check_run.R
+|   debug7.Rproj
+|   DebugTool7_Cleanup.-old R
+|   DebugTool7_Cleanup.R
+|   DebugTool7_FullRecord.R
+|   DebugTool7_FullRecord_Lite.R
+|   DebugTool7_RunReport.txt
+|   DebugTool7_StructureCheck.R
+|   DebugTool7_StructureSetup_v2.R
+|   debugTool7_VersionPolicy.R
+|   R Markdown 用フローチャートサンプル.Rmd
+|   StructureSetup_Report.txt
+|   ディレクトリ構成（完全版）.R
+|   
++---inst
++---modules
+|       debug_module.R
+|       fileInput_module.R
+|       oscillator_module.R
+|       plot_module.R
+|       
++---R
+|       load_data.R
+|       load_data_old.R
+|       plotting.R
+|       plotting_old.R
+|       stats.R
+|       stats_old.R
+|       utils.R
+|       utils_old.R
+|       
+\---tests
+    \---test-data
+            10min.csv
+            15min.csv
+            1min.csv
+            20min.csv
+            30min.csv
+            3min.csv
+            5min.csv
+            60min.csv
+            N225f_2021.xlsx
+             
+今後の推奨手順: DebugTool7_FullRecord.R に記録を追記
+------------------------------------------------------------
+
