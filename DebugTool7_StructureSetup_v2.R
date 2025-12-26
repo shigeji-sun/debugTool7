@@ -1,138 +1,143 @@
 #C:/Users/user/Desktop/test7/debugTool7/DebugTool7_StructureSetup_v2.R
-###############################################################
+#【スクリプト本体】
+# ============================================================
 # DebugTool7_StructureSetup_v2.R
-# =============================================================
-# 【目的】
-#   DebugTool7 プロジェクトの構成を自動チェックし、
-#   不要な inst/shiny を退避し、主要ファイル構成を検証。
-#   Windowsファイルキャッシュ遅延を考慮した安定版。
-#
-# 【対象環境】
-#   Windows 11 Home (64bit)
-#   R 4.5.1 "Great Square Root"
-#   RStudio 2025.09.1 Build 401
-#   作業ディレクトリ: C:/Users/user/Desktop/test7/debugTool7
-#実行コード:source("DebugTool7_StructureSetup_v2.R")
-###############################################################
+# プロジェクト構成チェック & Shiny起動確認スクリプト（UTF-8対応）
+# ============================================================
+
+cat("========== DebugTool7 Structure Setup 開始 ==========\n")
+cat("作業ディレクトリ:", getwd(), "\n")
+cat("実行日時:", as.character(Sys.time()), "\n\n")
 
 # ------------------------------------------------------------
-# 1️⃣ 作業ディレクトリ設定
+# 1. ログ設定
 # ------------------------------------------------------------
-setwd("C:/Users/user/Desktop/test7/debugTool7")
-cat("現在の作業ディレクトリ:", getwd(), "\n\n")
+log_path <- file.path(getwd(), "structure_check_log.txt")
+sink(log_path, append = FALSE, split = TRUE)
+cat("========== DebugTool7 Structure Check Log ==========\n")
+cat("ログ作成日時:", as.character(Sys.time()), "\n\n")
 
 # ------------------------------------------------------------
-# 2️⃣ inst/shiny の確認と退避
-# ------------------------------------------------------------
-if (dir.exists("inst/shiny")) {
-  backup_name <- paste0("inst_shiny_backup_", format(Sys.time(), "%Y%m%d_%H%M%S"))
-  file.rename("inst/shiny", backup_name)
-  cat("⚠ inst/shiny フォルダを退避しました →", backup_name, "\n\n")
-} else {
-  cat("✅ inst/shiny フォルダは存在しません。\n\n")
-}
-
-# ------------------------------------------------------------
-# 3️⃣ 必須フォルダ／ファイルの存在確認・作成
+# 2. 必須ディレクトリ・ファイル構成チェック
 # ------------------------------------------------------------
 required_dirs <- c("R", "modules", "tests/test-data")
-required_files <- c("app.R")
+required_files <- c(
+  "app.R",
+  "R/load_data.R",
+  "modules/fileInput_module.R",
+  "modules/plot_module.R",
+  "modules/oscillator_module.R",
+  "modules/debug_module.R"
+)
 
-for (dir in required_dirs) {
-  if (!dir.exists(dir)) {
-    dir.create(dir, recursive = TRUE)
-    cat("📁 フォルダ作成:", dir, "\n")
+cat("[ディレクトリ構成チェック]\n")
+for (d in required_dirs) {
+  if (dir.exists(d)) {
+    cat("✔ OK :", d, "\n")
   } else {
-    cat("✅ フォルダ確認:", dir, "\n")
+    cat("✖ 欠落 :", d, "\n")
   }
 }
 
-if (!file.exists("app.R")) {
-  cat("⚠ app.R が存在しません。空ファイルを作成しました。\n")
-  cat("# app.R (placeholder)\n", file = "app.R")
-} else {
-  cat("✅ app.R を検出しました。\n")
-}
-
-# ------------------------------------------------------------
-# 4️⃣ R フォルダ内のファイル確認（キャッシュ遅延対応）
-# ------------------------------------------------------------
-Sys.sleep(0.5)  # ← Windows キャッシュ安定待機
-r_files <- list.files("R")
-expected_r <- c("load_data.R", "plotting.R", "stats.R", "utils.R")
-
-missing_r <- setdiff(expected_r, r_files)
-
-if (length(missing_r) > 0) {
-  # 2段階確認（false negative防止）
-  Sys.sleep(0.5)
-  r_files_retry <- list.files("R")
-  missing_r <- setdiff(expected_r, r_files_retry)
-}
-
-if (length(missing_r) > 0) {
-  cat("⚠ 次の R ファイルが見つかりません（実際に欠落）:\n",
-      paste0(" - ", missing_r, collapse="\n"), "\n\n")
-  for (m in missing_r) {
-    file.create(file.path("R", m))
-    cat("🆕 空ファイル作成:", m, "\n")
+cat("\n[ファイル構成チェック]\n")
+for (f in required_files) {
+  if (file.exists(f)) {
+    cat("✔ OK :", f, "\n")
+  } else {
+    cat("✖ 欠落 :", f, "\n")
   }
-} else {
-  cat("✅ R フォルダ内ファイルはすべて揃っています。\n\n")
 }
 
 # ------------------------------------------------------------
-# 5️⃣ modules フォルダ確認
+# 3. 文字コード確認（UTF-8整合性）
 # ------------------------------------------------------------
-Sys.sleep(0.5)
-mod_files <- list.files("modules")
-expected_mod <- c("fileInput_module.R", "plot_module.R",
-                  "oscillator_module.R", "debug_module.R")
+cat("\n[文字コード確認]\n")
+r_files <- list.files(pattern = "\\.R$", recursive = TRUE)
+non_utf <- c()
 
-missing_mod <- setdiff(expected_mod, mod_files)
-
-if (length(missing_mod) > 0) {
-  Sys.sleep(0.5)
-  mod_retry <- list.files("modules")
-  missing_mod <- setdiff(expected_mod, mod_retry)
-}
-
-if (length(missing_mod) > 0) {
-  cat("⚠ 次のモジュールファイルが見つかりません:\n",
-      paste0(" - ", missing_mod, collapse="\n"), "\n\n")
-  for (m in missing_mod) {
-    file.create(file.path("modules", m))
-    cat("🆕 空ファイル作成:", m, "\n")
+for (f in r_files) {
+  enc <- tryCatch(file.info(f)$Encoding, error = function(e) NA)
+  # 実際の中身を確認
+  txt <- tryCatch(readLines(f, warn = FALSE), error = function(e) NULL)
+  if (!is.null(txt)) {
+    if (any(!utf8ToInt(paste(txt, collapse = "")) %in% c(9:10, 13, 32:126, 160:55295, 57344:1114111))) {
+      non_utf <- c(non_utf, f)
+    }
   }
+}
+if (length(non_utf) == 0) {
+  cat("✔ 全ファイル UTF-8 として正常\n")
 } else {
-  cat("✅ modules フォルダ内ファイルはすべて揃っています。\n\n")
+  cat("✖ 非UTF-8ファイルあり:\n", paste(non_utf, collapse = "\n  "), "\n")
 }
 
 # ------------------------------------------------------------
-# 6️⃣ ディレクトリ構成の表示
+# 4. 必須パッケージ確認
 # ------------------------------------------------------------
-cat("📂 現在のディレクトリ構成:\n")
-print(list.files(recursive = TRUE))
+cat("\n[依存パッケージ確認]\n")
+required_pkgs <- c("shiny", "plotly", "dplyr", "lubridate", "TTR")
 
-# ------------------------------------------------------------
-# 7️⃣ Shiny アプリ起動テスト
-# ------------------------------------------------------------
-if (file.exists("app.R")) {
-  cat("\n🚀 Shiny アプリを起動テストします...\n")
-  tryCatch({
-    shiny::runApp(".")
-  }, error = function(e) {
-    cat("\n❌ アプリ起動時にエラーが発生しました:\n", e$message, "\n")
-  })
-} else {
-  cat("\n⚠ app.R が存在しないため起動テストをスキップしました。\n")
+for (p in required_pkgs) {
+  if (requireNamespace(p, quietly = TRUE)) {
+    cat("✔ OK :", p, "\n")
+  } else {
+    cat("✖ 未インストール :", p, " → install.packages('", p, "')\n", sep = "")
+  }
 }
 
 # ------------------------------------------------------------
-# 8️⃣ 完了メッセージ
+# 5. Shiny アプリ起動確認
 # ------------------------------------------------------------
-cat("\n=== DebugTool7 構成チェック（安定版）完了 ===\n")
-cat("・Windowsファイルキャッシュ遅延に対応。\n")
-cat("・実際に存在するファイルを誤って「欠落」と判断しません。\n")
-cat("・構成が完全であれば Shiny アプリが自動起動します。\n")
-###############################################################
+cat("\n[Shiny 起動テスト]\n")
+
+tryCatch({
+  shiny_test <- shiny::shinyAppDir(".")
+  cat("✔ app.R 読み込み成功\n")
+  cat("UI / server 構造確認中...\n")
+  if (!is.null(shiny_test$ui) && !is.null(shiny_test$server)) {
+    cat("✔ UI と Server が定義されています\n")
+  } else {
+    cat("✖ app.R の構成に問題があります\n")
+  }
+}, error = function(e) {
+  cat("✖ Shiny 読み込みエラー:", e$message, "\n")
+})
+
+# ------------------------------------------------------------
+# 6. 結果まとめ
+# ------------------------------------------------------------
+cat("\n========== 構成チェック完了 ==========\n")
+sink()
+
+cat("\n========== DebugTool7 Structure Setup 完了 ==========\n")
+cat("ログ出力先:", log_path, "\n")
+cat("Cleanup 後にこのチェックを実行し、\n問題がなければ shiny::runApp('app.R') を起動できます。\n")
+
+
+
+# 【実行手順】
+# 
+# 1. Cleanup 実行後、RStudioを再起動
+# 
+# 2. DebugTool7_StructureSetup_v2.R を開く
+# 
+# 3. Console で以下を実行：
+# 
+# source("DebugTool7_StructureSetup_v2.R", encoding = "UTF-8")
+# 
+# 4. 結果は structure_check_log.txt に出力されます。
+# 
+# 
+# 
+# 【判定結果の見方】
+# 
+# ✔ OK … 正常（構成・依存関係・文字コード・Shiny構成すべて正しい）
+# 
+# ✖ 欠落 / ✖ エラー … 修正対象あり（フォルダ・ファイル名・エンコードなど要確認）
+# 
+# 
+# 
+# このスクリプトにより、
+# DebugTool7 が 「確実に起動可能な状態であるか」 を一目で確認できます。
+# Cleanup で環境を整えた後、この StructureSetup_v2 で構成を検証することで、
+# 以降の Shiny 実行はほぼ確実に安定します。
