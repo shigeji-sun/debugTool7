@@ -179,3 +179,207 @@ DebugTool7 Cleanup æ­£å¸¸å®Œäº†ãƒ¬ãƒãƒ¼ãƒˆ
 ä»Šå¾Œã®æ¨å¥¨æ‰‹é †: StructureSetup_v2.R ã«é€²ã‚€
 ------------------------------------------------------------
 
+
+============================================================
+DebugTool7 Cleanup ãƒ­ã‚°ï¼ˆã‚¯ãƒªãƒ¼ãƒ³çŠ¶æ…‹ï¼‰
+å®Ÿè¡Œæ—¥æ™‚: 2025-12-26 10:58:11.335725 
+çµæœ: ä¸è¦ãƒ•ã‚©ãƒ«ãƒ€ãªã—ï¼ˆã‚¯ãƒªãƒ¼ãƒ³ï¼‰
+ä½œæ¥­ãƒ‡ã‚£ãƒ¬ã‚¯ãƒˆãƒª:
+ C:/Users/user/Desktop/test7/debugTool7 
+è§£æå¯¾è±¡éšå±¤:
+ƒtƒHƒ‹ƒ_[ ƒpƒX‚Ìˆê——:  ƒ{ƒŠƒ…[ƒ€ Windows
+ƒ{ƒŠƒ…[ƒ€ ƒVƒŠƒAƒ‹”Ô†‚Í D2DF-9D67 ‚Å‚·
+C:.
+|   .gitignore
+|   .Rhistory
+|   app.R
+|   backup_removed_20251223_135527.zip
+|   backup_removed_20251223_141206.zip
+|   backup_removed_20251225_151412.zip
+|   backup_removed_20251225_153032.zip
+|   backup_removed_20251226_093737.zip
+|   backup_removed_20251226_100607.zip
+|   backup_removed_20251226_100639.zip
+|   backup_removed_20251226_102142.zip
+|   Cleanup_Report.txt
+|   copy_and_check.R
+|   copy_and_check_run.R
+|   debug7.Rproj
+|   DebugTool7_Cleanup.-old R
+|   DebugTool7_Cleanup.R
+|   DebugTool7_FullRecord.R
+|   DebugTool7_StructureCheck.R
+|   DebugTool7_StructureSetup_v2.R
+|   debugTool7_VersionPolicy.R
+|   R Markdown —pƒtƒ[ƒ`ƒƒ[ƒgƒTƒ“ƒvƒ‹.Rmd
+|   ƒfƒBƒŒƒNƒgƒŠ\¬iŠ®‘S”Åj.R
+|   
++---inst
++---modules
+|       debug_module.R
+|       fileInput_module.R
+|       oscillator_module.R
+|       plot_module.R
+|       
++---R
+|       load_data.R
+|       load_data_old.R
+|       plotting.R
+|       plotting_old.R
+|       stats.R
+|       stats_old.R
+|       utils.R
+|       utils_old.R
+|       
+\---tests
+    \---test-data
+            10min.csv
+            15min.csv
+            1min.csv
+            20min.csv
+            30min.csv
+            3min.csv
+            5min.csv
+            60min.csv
+            N225f_2021.xlsx
+            
+------------------------------------------------------------
+ä»Šå¾Œã®æ¨å¥¨æ‰‹é †: StructureSetup_v2.R ã«é€²ã‚€
+============================================================
+
+
+============================================================
+DebugTool7 Cleanup å®Ÿè¡Œè©³ç´°ãƒ­ã‚°
+å®Ÿè¡Œæ—¥æ™‚: 20251226_105811 
+ãƒãƒƒã‚¯ã‚¢ãƒƒãƒ—: backup_removed_20251226_105811.zip 
+å‰Šé™¤å¯¾è±¡:
+  
+
+è§£æå¯¾è±¡éšå±¤æ§‹é€ :
+ƒtƒHƒ‹ƒ_[ ƒpƒX‚Ìˆê——:  ƒ{ƒŠƒ…[ƒ€ Windows
+ƒ{ƒŠƒ…[ƒ€ ƒVƒŠƒAƒ‹”Ô†‚Í D2DF-9D67 ‚Å‚·
+C:.
+|   .gitignore
+|   .Rhistory
+|   app.R
+|   backup_removed_20251223_135527.zip
+|   backup_removed_20251223_141206.zip
+|   backup_removed_20251225_151412.zip
+|   backup_removed_20251225_153032.zip
+|   backup_removed_20251226_093737.zip
+|   backup_removed_20251226_100607.zip
+|   backup_removed_20251226_100639.zip
+|   backup_removed_20251226_102142.zip
+|   backup_removed_20251226_105811.zip
+|   Cleanup_Report.txt
+|   copy_and_check.R
+|   copy_and_check_run.R
+|   debug7.Rproj
+|   DebugTool7_Cleanup.-old R
+|   DebugTool7_Cleanup.R
+|   DebugTool7_FullRecord.R
+|   DebugTool7_StructureCheck.R
+|   DebugTool7_StructureSetup_v2.R
+|   debugTool7_VersionPolicy.R
+|   R Markdown —pƒtƒ[ƒ`ƒƒ[ƒgƒTƒ“ƒvƒ‹.Rmd
+|   ƒfƒBƒŒƒNƒgƒŠ\¬iŠ®‘S”Åj.R
+|   
++---inst
++---modules
+|       debug_module.R
+|       fileInput_module.R
+|       oscillator_module.R
+|       plot_module.R
+|       
++---R
+|       load_data.R
+|       load_data_old.R
+|       plotting.R
+|       plotting_old.R
+|       stats.R
+|       stats_old.R
+|       utils.R
+|       utils_old.R
+|       
+\---tests
+    \---test-data
+            10min.csv
+            15min.csv
+            1min.csv
+            20min.csv
+            30min.csv
+            3min.csv
+            5min.csv
+            60min.csv
+            N225f_2021.xlsx
+            
+============================================================
+
+------------------------------------------------------------
+DebugTool7 Cleanup æ­£å¸¸å®Œäº†ãƒ¬ãƒãƒ¼ãƒˆ
+å®Ÿè¡Œæ—¥æ™‚: 2025-12-26 10:58:12.108555 
+ç’°å¢ƒçŠ¶æ…‹: æ­£å¸¸ï¼ˆUTF-8å†ä¿å­˜æ¸ˆãƒ»éšå±¤æ§‹é€ è¨˜éŒ²å«ã‚€ï¼‰
+ãƒãƒƒã‚¯ã‚¢ãƒƒãƒ—: backup_removed_20251226_105811.zip 
+ä½œæ¥­ãƒ‡ã‚£ãƒ¬ã‚¯ãƒˆãƒª: C:/Users/user/Desktop/test7/debugTool7 
+
+è§£æå¯¾è±¡éšå±¤ï¼ˆtree /F /A å‡ºåŠ›ï¼‰:
+ƒtƒHƒ‹ƒ_[ ƒpƒX‚Ìˆê——:  ƒ{ƒŠƒ…[ƒ€ Windows
+ƒ{ƒŠƒ…[ƒ€ ƒVƒŠƒAƒ‹”Ô†‚Í D2DF-9D67 ‚Å‚·
+C:.
+|   .gitignore
+|   .Rhistory
+|   app.R
+|   backup_removed_20251223_135527.zip
+|   backup_removed_20251223_141206.zip
+|   backup_removed_20251225_151412.zip
+|   backup_removed_20251225_153032.zip
+|   backup_removed_20251226_093737.zip
+|   backup_removed_20251226_100607.zip
+|   backup_removed_20251226_100639.zip
+|   backup_removed_20251226_102142.zip
+|   backup_removed_20251226_105811.zip
+|   Cleanup_Report.txt
+|   copy_and_check.R
+|   copy_and_check_run.R
+|   debug7.Rproj
+|   DebugTool7_Cleanup.-old R
+|   DebugTool7_Cleanup.R
+|   DebugTool7_FullRecord.R
+|   DebugTool7_StructureCheck.R
+|   DebugTool7_StructureSetup_v2.R
+|   debugTool7_VersionPolicy.R
+|   R Markdown —pƒtƒ[ƒ`ƒƒ[ƒgƒTƒ“ƒvƒ‹.Rmd
+|   ƒfƒBƒŒƒNƒgƒŠ\¬iŠ®‘S”Åj.R
+|   
++---inst
++---modules
+|       debug_module.R
+|       fileInput_module.R
+|       oscillator_module.R
+|       plot_module.R
+|       
++---R
+|       load_data.R
+|       load_data_old.R
+|       plotting.R
+|       plotting_old.R
+|       stats.R
+|       stats_old.R
+|       utils.R
+|       utils_old.R
+|       
+\---tests
+    \---test-data
+            10min.csv
+            15min.csv
+            1min.csv
+            20min.csv
+            30min.csv
+            3min.csv
+            5min.csv
+            60min.csv
+            N225f_2021.xlsx
+            
+ä»Šå¾Œã®æ¨å¥¨æ‰‹é †: StructureSetup_v2.R ã«é€²ã‚€
+------------------------------------------------------------
+
