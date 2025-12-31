@@ -1,0 +1,62 @@
+=== DebugTool7 構成比較レポート ===
+作成日時: 2025-12-30 18:04:42
+
+[構成チェック]
+✅ app.R : 存在確認済み
+✅ R : 存在確認済み
+✅ modules : 存在確認済み
+✅ tests/test-data : 存在確認済み
+
+[ディレクトリ階層構造]
+ app.R 
+ Cleanup_Report.txt 
+ copy_and_check.R 
+ copy_and_check_run.R 
+ debug7.Rproj 
+ DebugTool7_Cleanup.-old R 
+ DebugTool7_Cleanup.R 
+ DebugTool7_ConfigurationMap.R 
+ DebugTool7_DirectorySnapshot.R 
+ DebugTool7_FullRecord.R 
+ DebugTool7_FullRecord_Lite.R 
+ DebugTool7_RunReport.txt 
+ DebugTool7_StructureCheck.R 
+ DebugTool7_StructureCompare.R 
+ DebugTool7_StructureReport.txt 
+ DebugTool7_StructureSetup_v2.R 
+ DebugTool7_StructureViewer.R 
+ debugTool7_VersionPolicy.R 
+ inst 
+ modules 
+   debug_module.R 
+   fileInput_module.R 
+   oscillator_module.R 
+   plot_module.R 
+ R 
+   load_data.R 
+   load_data_old.R 
+   plotting.R 
+   plotting_old.R 
+   stats.R 
+   stats_old.R 
+   utils.R 
+   utils_old.R 
+ R Markdown 用フローチャートサンプル.Rmd 
+ StructureCompare_Report_20251228_125801.txt 
+ StructureCompare_Report_20251229_150308.txt 
+ StructureCompare_Report_20251229_152210.txt 
+ StructureSetup_Report.txt 
+ tests 
+   test-data 
+     10min.csv 
+     15min.csv 
+     1min.csv 
+     20min.csv 
+     30min.csv 
+     3min.csv 
+     5min.csv 
+     60min.csv 
+     N225f_2021.xlsx 
+ ディレクトリ構成（完全版）.R 
+
+=== レポート生成完了 ===

@@ -265,3 +265,267 @@ UTF-8整合: 全Rファイル再保存完了
 Shiny構文: 正常 
 ============================================================
 
+============================================================
+[実行日時]  20251230_171427 
+[作業ディレクトリ]  C:/Users/user/Desktop/test7/debugTool7 
+
+--- Cleanup チェック ---
+✅ 不要フォルダなし（クリーン状態）
+
+--- UTF-8 再保存 ---
+対象ファイル数: 26 
+UTF-8再保存完了
+
+--- 階層構造確認 ---
+フォルダー パスの一覧:  ボリューム Windows
+ボリューム シリアル番号は D2DF-9D67 です
+C:.
+|   .gitignore
+|   .Rhistory
+|   app.R
+|   Cleanup_Report.txt
+|   copy_and_check.R
+|   copy_and_check_run.R
+|   debug7.Rproj
+|   DebugTool7_Cleanup.-old R
+|   DebugTool7_Cleanup.R
+|   DebugTool7_ConfigurationMap.R
+|   DebugTool7_DirectorySnapshot.R
+|   DebugTool7_FullRecord.R
+|   DebugTool7_FullRecord_Lite.R
+|   DebugTool7_RunReport.txt
+|   DebugTool7_StructureCheck.R
+|   DebugTool7_StructureCompare.R
+|   DebugTool7_StructureReport.txt
+|   DebugTool7_StructureSetup_v2.R
+|   DebugTool7_StructureViewer.R
+|   debugTool7_VersionPolicy.R
+|   R Markdown 用フローチャートサンプル.Rmd
+|   StructureCompare_Report_20251228_125801.txt
+|   StructureCompare_Report_20251229_150308.txt
+|   StructureCompare_Report_20251229_152210.txt
+|   StructureSetup_Report.txt
+|   ディレクトリ構成（完全版）.R
+|   
++---inst
++---modules
+|       debug_module.R
+|       fileInput_module.R
+|       oscillator_module.R
+|       plot_module.R
+|       
++---R
+|       load_data.R
+|       load_data_old.R
+|       plotting.R
+|       plotting_old.R
+|       stats.R
+|       stats_old.R
+|       utils.R
+|       utils_old.R
+|       
+\---tests
+    \---test-data
+            10min.csv
+            15min.csv
+            1min.csv
+            20min.csv
+            30min.csv
+            3min.csv
+            5min.csv
+            60min.csv
+            N225f_2021.xlsx
+             
+
+--- 日本語ファイル名検出 ---
+⚠️ 日本語ファイル名を含む可能性のある項目:
+ - R Markdown 用フローチャートサンプル.Rmd
+ - ディレクトリ構成（完全版）.R
+
+これらはUTF-8での表示で文字化けする場合があります。
+
+--- Shiny 構文チェック ---
+✅ Shiny構文チェック: 正常
+
+--- 実行サマリー ---
+バックアップ: なし 
+UTF-8整合: 全Rファイル再保存完了
+Shiny構文: 正常 
+============================================================
+
+============================================================
+[実行日時]  20251230_171515 
+[作業ディレクトリ]  C:/Users/user/Desktop/test7/debugTool7 
+
+--- Cleanup チェック ---
+✅ 不要フォルダなし（クリーン状態）
+
+--- UTF-8 再保存 ---
+対象ファイル数: 26 
+UTF-8再保存完了
+
+--- 階層構造確認 ---
+Folder PATH listing for volume Windows
+Volume serial number is D2DF-9D67
+C:.
+|   .gitignore
+|   .Rhistory
+|   app.R
+|   Cleanup_Report.txt
+|   copy_and_check.R
+|   copy_and_check_run.R
+|   debug7.Rproj
+|   DebugTool7_Cleanup.-old R
+|   DebugTool7_Cleanup.R
+|   DebugTool7_ConfigurationMap.R
+|   DebugTool7_DirectorySnapshot.R
+|   DebugTool7_FullRecord.R
+|   DebugTool7_FullRecord_Lite.R
+|   DebugTool7_RunReport.txt
+|   DebugTool7_StructureCheck.R
+|   DebugTool7_StructureCompare.R
+|   DebugTool7_StructureReport.txt
+|   DebugTool7_StructureSetup_v2.R
+|   DebugTool7_StructureViewer.R
+|   debugTool7_VersionPolicy.R
+|   R Markdown 用フローチャートサンプル.Rmd
+|   StructureCompare_Report_20251228_125801.txt
+|   StructureCompare_Report_20251229_150308.txt
+|   StructureCompare_Report_20251229_152210.txt
+|   StructureSetup_Report.txt
+|   ディレクトリ構成（完全版）.R
+|   
++---inst
++---modules
+|       debug_module.R
+|       fileInput_module.R
+|       oscillator_module.R
+|       plot_module.R
+|       
++---R
+|       load_data.R
+|       load_data_old.R
+|       plotting.R
+|       plotting_old.R
+|       stats.R
+|       stats_old.R
+|       utils.R
+|       utils_old.R
+|       
+\---tests
+    \---test-data
+            10min.csv
+            15min.csv
+            1min.csv
+            20min.csv
+            30min.csv
+            3min.csv
+            5min.csv
+            60min.csv
+            N225f_2021.xlsx
+             
+
+--- 日本語ファイル名検出 ---
+⚠️ 日本語ファイル名を含む可能性のある項目:
+ - R Markdown 用フローチャートサンプル.Rmd
+ - ディレクトリ構成（完全版）.R
+
+これらはUTF-8での表示で文字化けする場合があります。
+
+--- Shiny 構文チェック ---
+✅ Shiny構文チェック: 正常
+
+--- 実行サマリー ---
+バックアップ: なし 
+UTF-8整合: 全Rファイル再保存完了
+Shiny構文: 正常 
+============================================================
+
+============================================================
+[実行日時]  20251230_171600 
+[作業ディレクトリ]  C:/Users/user/Desktop/test7/debugTool7 
+
+--- Cleanup チェック ---
+✅ 不要フォルダなし（クリーン状態）
+
+--- UTF-8 再保存 ---
+対象ファイル数: 26 
+UTF-8再保存完了
+
+--- 階層構造確認 ---
+フォルダー パスの一覧:  ボリューム Windows
+ボリューム シリアル番号は D2DF-9D67 です
+C:.
+|   .gitignore
+|   .Rhistory
+|   app.R
+|   Cleanup_Report.txt
+|   copy_and_check.R
+|   copy_and_check_run.R
+|   debug7.Rproj
+|   DebugTool7_Cleanup.-old R
+|   DebugTool7_Cleanup.R
+|   DebugTool7_ConfigurationMap.R
+|   DebugTool7_DirectorySnapshot.R
+|   DebugTool7_FullRecord.R
+|   DebugTool7_FullRecord_Lite.R
+|   DebugTool7_RunReport.txt
+|   DebugTool7_StructureCheck.R
+|   DebugTool7_StructureCompare.R
+|   DebugTool7_StructureReport.txt
+|   DebugTool7_StructureSetup_v2.R
+|   DebugTool7_StructureViewer.R
+|   debugTool7_VersionPolicy.R
+|   R Markdown 用フローチャートサンプル.Rmd
+|   StructureCompare_Report_20251228_125801.txt
+|   StructureCompare_Report_20251229_150308.txt
+|   StructureCompare_Report_20251229_152210.txt
+|   StructureSetup_Report.txt
+|   ディレクトリ構成（完全版）.R
+|   
++---inst
++---modules
+|       debug_module.R
+|       fileInput_module.R
+|       oscillator_module.R
+|       plot_module.R
+|       
++---R
+|       load_data.R
+|       load_data_old.R
+|       plotting.R
+|       plotting_old.R
+|       stats.R
+|       stats_old.R
+|       utils.R
+|       utils_old.R
+|       
+\---tests
+    \---test-data
+            10min.csv
+            15min.csv
+            1min.csv
+            20min.csv
+            30min.csv
+            3min.csv
+            5min.csv
+            60min.csv
+            N225f_2021.xlsx
+             
+
+--- 日本語ファイル名検出 ---
+⚠️ 日本語ファイル名を含む可能性のある項目:
+ - R Markdown 用フローチャートサンプル.Rmd
+ - ディレクトリ構成（完全版）.R
+
+これらはUTF-8での表示で文字化けする場合があります。
+
+--- Shiny 構文チェック ---
+✅ Shiny構文チェック: 正常
+
+--- 実行サマリー ---
+バックアップ: なし 
+UTF-8整合: 全Rファイル再保存完了
+Shiny構文: 正常 
+============================================================
+

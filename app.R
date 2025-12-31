@@ -1,45 +1,54 @@
 #C:/Users/user/Desktop/test7/debugTool7/app.R
-# app.R --- DebugTool7 安定版
+# ============================================================
+# DebugTool7: Shinyアプリ統合版（キャッシュ管理＋黒単色表示）
+# ============================================================
+
 library(shiny)
 library(plotly)
-library(dplyr)
-library(lubridate)
-library(TTR)
-
-# モジュールロード
-source("modules/fileInput_module.R")
-source("modules/plot_module.R")
-source("modules/oscillator_module.R")
-source("modules/debug_module.R")
+source("R/load_data.R")
+source("modules/cache_module.R")
 
 ui <- fluidPage(
-  titlePanel("DebugTool7 安定版"),
+  titlePanel("DebugTool7: 時系列データビューア"),
+  
   sidebarLayout(
     sidebarPanel(
-      fileInputUI("file_module"),
-      selectInput("round_unit", "丸め単位",
-                  choices=c("なし","1 min","5 min","15 min","30 min","45 min","60 min"),
-                  selected="5 min"),
-      checkboxGroupInput("oscillator", "表示オシレータ",
-                         choices=c("RSI","MACD","Stochastic","CCI","Williams %R"),
-                         selected=c("RSI","MACD"))
+      fileInput("file1", "CSVファイル選択", accept = ".csv"),
+      numericInput("time_value", "時間間隔（数値）:", value = 1, min = 1),
+      selectInput("time_unit", "時間単位:",
+                  choices = c("分" = "minutes", "時" = "hours", "日" = "days")),
+      actionButton("loadData", "データ読込"),
+      hr(),
+      actionButton("show_cache", "キャッシュ管理を開く", icon = icon("database")),
+      textOutput("status")
     ),
+    
     mainPanel(
-      plotlyOutput("plot_output"),
-      plotlyOutput("osc_output"),
-      tableOutput("debug_output")
+      tabsetPanel(
+        tabPanel("ローソク足チャート", plotlyOutput("chart")),
+        tabPanel("キャッシュ管理", cacheModuleUI("cache_module"))
+      )
     )
   )
 )
 
 server <- function(input, output, session) {
-  df <- callModule(fileInputServer, "file_module", reactive(input$round_unit))
-  callModule(plotModuleServer, "plot_output", df)
-  callModule(oscillatorModuleServer, "osc_output", df, reactive(input$oscillator))
-  callModule(debugModuleServer, "debug_output", df)
+  df_reactive <- reactiveVal(NULL)
+  
+  observeEvent(input$loadData, {
+    req(input$file1)
+    df <- load_data(input$file1$datapath, input$time_value, input$time_unit)
+    df_reactive(df)
+    output$status <- renderText(paste("データ読込完了:", nrow(df), "行"))
+  })
+  
+  output$chart <- renderPlotly({
+    req(df_reactive())
+    render_chart(df_reactive())
+  })
+  
+  # キャッシュ管理モジュール呼び出し
+  callModule(cacheModuleServer, "cache_module")
 }
 
 shinyApp(ui, server)
-
-
-

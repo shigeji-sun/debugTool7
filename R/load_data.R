@@ -1,72 +1,111 @@
 #C:/Users/user/Desktop/test7/debugTool7/R/load_data.R
-# 【DebugTool7 最終安定版 階層構造】
-# 
-# C:/Users/user/Desktop/test7/debugTool7/
-#   │
-# ├─ app.R                                   ← メイン Shiny アプリ本体
-# │
-# ├─ R/                                      ← データ処理・ユーティリティ群
-# │   ├─ load_data.R                         ← CSV読込・丸め単位処理
-# │   ├─ plotting.R                          ← ローソク足描画（plotly）
-# │   ├─ stats.R                             ← 基本統計処理
-# │   └─ utils.R                             ← 汎用関数（日時整形など）
-# │
-# ├─ modules/                                ← Shiny モジュール構成
-# │   ├─ fileInput_module.R                  ← ファイル選択・読込処理
-# │   ├─ plot_module.R                       ← ローソク足チャート描画
-# │   ├─ oscillator_module.R                 ← オシレータ群（RSI, MACD等）
-# │   └─ debug_module.R                      ← データテーブル全出力
-# │
-# ├─ tests/                                  ← 検証用データセット
-# │   └─ test-data/
-#   │       ├─ 1min.csv
-# │       ├─ 3min.csv
-# │       ├─ 5min.csv
-# │       ├─ 10min.csv
-# │       ├─ 15min.csv
-# │       ├─ 30min.csv
-# │       ├─ 60min.csv
-# │       └─ N225f_2021.xlsx
-# │
-# ├─ DebugTool7_FullRecord.R                ← 会話＋コード記録用（履歴）
-# ├─ DebugTool7_StructureSetup_v2.R         ← 構成チェック＆起動確認用
-# ├─ DebugTool7_Cleanup.R                   ← 不要フォルダ自動整理
-# └─ debugTool7_VersionPolicy.R             ← バージョン方針・更新履歴
+# ============================================================
+# DebugTool7: キャッシュ対応データ読込＆黒単色チャート版
+# ============================================================
 
 library(dplyr)
 library(lubridate)
+library(bigmemory)
+library(plotly)
 
-load_data <- function(file_path, round_unit = NULL) {
-  if (!file.exists(file_path)) stop("File not found: ", file_path)
+# キャッシュディレクトリ作成
+get_cache_dir <- function() {
+  cache_dir <- file.path(getwd(), "data_cache")
+  if (!dir.exists(cache_dir)) dir.create(cache_dir)
+  cache_dir
+}
+
+# キャッシュファイルパス生成
+get_cache_path <- function(file_path, time_value = 1, time_unit = "minutes") {
+  file_name <- basename(file_path)
+  name_base <- tools::file_path_sans_ext(file_name)
+  cache_dir <- get_cache_dir()
+  file.path(cache_dir, sprintf("%s_%s%s_cached.rds", 
+                               name_base, time_value, substr(time_unit, 1, 1)))
+}
+
+# ============================================================
+# CSV読込 + キャッシュ連動
+# ============================================================
+load_data <- function(file_path, time_value = 1, time_unit = "minutes") {
+  cache_file <- get_cache_path(file_path, time_value, time_unit)
   
-  df <- read.csv(file_path, stringsAsFactors = FALSE)
-  
-  col_map <- c("日付"="Date","時間"="Time","始値"="Open","高値"="High",
-               "安値"="Low","終値"="Close","出来高"="Volume")
-  names(df) <- ifelse(names(df) %in% names(col_map),
-                      col_map[names(df)], names(df))
-  
-  if (all(c("Date","Time") %in% names(df))) {
-    df$datetime <- ymd_hms(paste(df$Date, df$Time))
-  } else if ("datetime" %in% names(df)) {
-    df$datetime <- ymd_hms(df$datetime)
-  } else stop("No datetime columns found")
-  
-  num_cols <- c("Open","High","Low","Close","Volume")
-  for (col in num_cols)
-    if (col %in% names(df)) df[[col]] <- as.numeric(df[[col]])
-  
-  if (!is.null(round_unit) && round_unit != "なし") {
-    df <- df %>%
-      mutate(datetime = floor_date(datetime, unit = round_unit)) %>%
-      group_by(datetime) %>%
-      summarise(Open=first(Open), High=max(High,na.rm=TRUE),
-                Low=min(Low,na.rm=TRUE), Close=last(Close),
-                Volume=sum(Volume,na.rm=TRUE), .groups="drop")
+  if (file.exists(cache_file)) {
+    message("💾 キャッシュからロード: ", basename(cache_file))
+    return(readRDS(cache_file))
   }
   
+  start_time <- Sys.time()
+  message("▶ 新規データ読込: ", basename(file_path))
+  
+  raw_data <- read.csv(file_path, stringsAsFactors = FALSE, header = TRUE)
+  
+  # 列名統一
+  colnames(raw_data) <- c("Date", "Time", "Open", "High", "Low", "Close", "Volume")
+  
+  # 数値変換
+  raw_data <- raw_data %>%
+    mutate(across(c(Open, High, Low, Close, Volume), as.numeric))
+  
+  # 日時生成
+  date_part <- as.Date(raw_data$Date)
+  time_part <- format(as.POSIXct(raw_data$Time), "%H:%M:%S")
+  raw_data$datetime <- as.POSIXct(paste(date_part, time_part), format="%Y-%m-%d %H:%M:%S", tz="Asia/Tokyo")
+  raw_data <- raw_data[complete.cases(raw_data$datetime), ]
+  
+  # 集約
+  df <- aggregate_data(raw_data, time_value, time_unit)
+  
+  # キャッシュ保存
+  saveRDS(df, cache_file)
+  message("✅ キャッシュ保存: ", basename(cache_file))
+  
+  end_time <- Sys.time()
+  message("完了: ", nrow(df), "行 (", round(difftime(end_time, start_time, units="secs"), 2), "秒)")
   df
 }
 
+# ============================================================
+# 時間足集約
+# ============================================================
+aggregate_data <- function(df, time_value = 1, time_unit = "minutes") {
+  agg_unit <- paste(time_value, time_unit)
+  df %>%
+    mutate(datetime_floor = floor_date(datetime, unit = agg_unit)) %>%
+    group_by(datetime_floor) %>%
+    summarise(
+      datetime = first(datetime_floor),
+      Open = first(Open),
+      High = max(High, na.rm = TRUE),
+      Low = min(Low, na.rm = TRUE),
+      Close = last(Close),
+      Volume = sum(Volume, na.rm = TRUE),
+      .groups = "drop"
+    ) %>%
+    arrange(datetime)
+}
 
-
+# ============================================================
+# 黒単色ローソク足描画関数
+# ============================================================
+render_chart <- function(data) {
+  if (is.null(data) || nrow(data) == 0) {
+    return(plot_ly() %>% layout(title = "No data available"))
+  }
+  
+  plot_ly(data = data,
+          x = ~datetime,
+          type = "candlestick",
+          open = ~Open,
+          high = ~High,
+          low = ~Low,
+          close = ~Close,
+          increasing = list(line = list(color = "black"), fillcolor = "black"),
+          decreasing = list(line = list(color = "black"), fillcolor = "black"),
+          name = "Candlestick") %>%
+    layout(
+      title = "Nikkei 225 Futures (Mono Black)",
+      xaxis = list(title = "Date-Time", rangeslider = list(visible = TRUE)),
+      yaxis = list(title = "Price")
+    )
+}

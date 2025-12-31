@@ -1,0 +1,54 @@
+=== DebugTool7 構成比較レポート ===
+実行日時: 2025-12-29 15:03:08 
+
+欠落ファイル:
+ R/
+modules/
+tests/test-data/
+DebugTool7_VersionPolicy.R 
+
+余分なファイル:
+ Cleanup_Report.txt
+copy_and_check.R
+copy_and_check_run.R
+debug7.Rproj
+DebugTool7_Cleanup.-old R
+DebugTool7_ConfigurationMap.R
+DebugTool7_DirectorySnapshot.R
+DebugTool7_FullRecord.R
+DebugTool7_RunReport.txt
+DebugTool7_StructureCheck.R
+DebugTool7_StructureCompare.R
+DebugTool7_StructureViewer.R
+debugTool7_VersionPolicy.R
+debug_module.R
+R Markdown 用フローチャートサンプル.Rmd
+load_data_old.R
+plotting_old.R
+stats_old.R
+utils.R
+utils_old.R
+StructureCompare_Report_20251228_125801.txt
+StructureSetup_Report.txt
+3min.csv
+N225f_2021.xlsx
+ディレクトリ構成（完全版）.R 
+
+一致ファイル:
+ app.R
+DebugTool7_Cleanup.R
+DebugTool7_FullRecord_Lite.R
+DebugTool7_StructureSetup_v2.R
+fileInput_module.R
+oscillator_module.R
+plot_module.R
+load_data.R
+plotting.R
+stats.R
+10min.csv
+15min.csv
+1min.csv
+20min.csv
+30min.csv
+5min.csv
+60min.csv 

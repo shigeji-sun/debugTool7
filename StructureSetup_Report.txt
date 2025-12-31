@@ -852,3 +852,150 @@ C:.
 今後の推奨手順: DebugTool7_FullRecord.R に記録を追記
 ------------------------------------------------------------
 
+
+============================================================
+DebugTool7 StructureSetup_v2.1 実行ログ
+実行日時: 2025-12-30 17:12:06.55536 
+作業ディレクトリ: C:/Users/user/Desktop/test7/debugTool7 
+
+▼ 階層構造:
+Folder PATH listing for volume Windows
+Volume serial number is D2DF-9D67
+C:.
+|   .gitignore
+|   .Rhistory
+|   app.R
+|   Cleanup_Report.txt
+|   copy_and_check.R
+|   copy_and_check_run.R
+|   debug7.Rproj
+|   DebugTool7_Cleanup.-old R
+|   DebugTool7_Cleanup.R
+|   DebugTool7_ConfigurationMap.R
+|   DebugTool7_DirectorySnapshot.R
+|   DebugTool7_FullRecord.R
+|   DebugTool7_FullRecord_Lite.R
+|   DebugTool7_RunReport.txt
+|   DebugTool7_StructureCheck.R
+|   DebugTool7_StructureCompare.R
+|   DebugTool7_StructureReport.txt
+|   DebugTool7_StructureSetup_v2.R
+|   DebugTool7_StructureViewer.R
+|   debugTool7_VersionPolicy.R
+|   R Markdown 用フローチャートサンプル.Rmd
+|   StructureCompare_Report_20251228_125801.txt
+|   StructureCompare_Report_20251229_150308.txt
+|   StructureCompare_Report_20251229_152210.txt
+|   StructureSetup_Report.txt
+|   ディレクトリ構成（完全版）.R
+|   
++---inst
++---modules
+|       debug_module.R
+|       fileInput_module.R
+|       oscillator_module.R
+|       plot_module.R
+|       
++---R
+|       load_data.R
+|       load_data_old.R
+|       plotting.R
+|       plotting_old.R
+|       stats.R
+|       stats_old.R
+|       utils.R
+|       utils_old.R
+|       
+\---tests
+    \---test-data
+            10min.csv
+            15min.csv
+            1min.csv
+            20min.csv
+            30min.csv
+            3min.csv
+            5min.csv
+            60min.csv
+            N225f_2021.xlsx
+             
+
+▼ ファイル存在チェック結果:
+すべての必須ファイルが存在します。
+
+▼ UTF-8 再保存処理ログ:
+全ファイルのUTF-8再保存が成功しました。
+
+▼ Shiny 起動試行結果:
+Shiny構文チェックに成功しました（起動確認OK）。
+
+------------------------------------------------------------
+DebugTool7 StructureSetup_v2 完了レポート
+実行日時: 2025-12-30 17:12:08.374441 
+解析対象ディレクトリ: C:/Users/user/Desktop/test7/debugTool7 
+ファイル構成: 正常 
+UTF-8整合: 正常 
+Shiny構文: 正常 
+
+解析対象階層:
+Folder PATH listing for volume Windows
+Volume serial number is D2DF-9D67
+C:.
+|   .gitignore
+|   .Rhistory
+|   app.R
+|   Cleanup_Report.txt
+|   copy_and_check.R
+|   copy_and_check_run.R
+|   debug7.Rproj
+|   DebugTool7_Cleanup.-old R
+|   DebugTool7_Cleanup.R
+|   DebugTool7_ConfigurationMap.R
+|   DebugTool7_DirectorySnapshot.R
+|   DebugTool7_FullRecord.R
+|   DebugTool7_FullRecord_Lite.R
+|   DebugTool7_RunReport.txt
+|   DebugTool7_StructureCheck.R
+|   DebugTool7_StructureCompare.R
+|   DebugTool7_StructureReport.txt
+|   DebugTool7_StructureSetup_v2.R
+|   DebugTool7_StructureViewer.R
+|   debugTool7_VersionPolicy.R
+|   R Markdown 用フローチャートサンプル.Rmd
+|   StructureCompare_Report_20251228_125801.txt
+|   StructureCompare_Report_20251229_150308.txt
+|   StructureCompare_Report_20251229_152210.txt
+|   StructureSetup_Report.txt
+|   ディレクトリ構成（完全版）.R
+|   
++---inst
++---modules
+|       debug_module.R
+|       fileInput_module.R
+|       oscillator_module.R
+|       plot_module.R
+|       
++---R
+|       load_data.R
+|       load_data_old.R
+|       plotting.R
+|       plotting_old.R
+|       stats.R
+|       stats_old.R
+|       utils.R
+|       utils_old.R
+|       
+\---tests
+    \---test-data
+            10min.csv
+            15min.csv
+            1min.csv
+            20min.csv
+            30min.csv
+            3min.csv
+            5min.csv
+            60min.csv
+            N225f_2021.xlsx
+             
+今後の推奨手順: DebugTool7_FullRecord.R に記録を追記
+------------------------------------------------------------
+
