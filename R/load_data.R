@@ -27,16 +27,16 @@ get_cache_path <- function(file_path, time_value = 1, time_unit = "minutes") {
                                name_base, time_value, substr(time_unit, 1, 1)))
 }
 
-# ============================================================
-# CSV読込 + キャッシュ連動
-# ============================================================
-load_data <- function(file_path, time_value = 1, time_unit = "minutes") {
-  cache_file <- get_cache_path(file_path, time_value, time_unit)
-  
-  if (file.exists(cache_file)) {
-    message("💾 キャッシュからロード: ", basename(cache_file))
-    return(readRDS(cache_file))
+# CSV またはキャッシュ読み込み関数
+load_data <- function(file_path) {
+  if (!file.exists(file_path)) {
+    stop(paste("ファイルが存在しません:", file_path))
   }
+  df <- read.csv(file_path, stringsAsFactors = FALSE)
+  return(df)
+}
+
+
   
   start_time <- Sys.time()
   message("▶ 新規データ読込: ", basename(file_path))

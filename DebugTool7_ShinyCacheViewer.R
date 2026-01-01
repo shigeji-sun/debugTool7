@@ -1,4 +1,10 @@
 #C:/Users/user/Desktop/test7/debugTool7/DebugTool7_ShinyCacheViewer.R
+# 作業ディレクトリをスクリプト保存先に設定
+# setwd("C:/Users/user/Desktop/test7/debugTool7")
+
+# スクリプトを実行すると Shiny アプリが立ち上がる
+# source("DebugTool7_ShinyCacheViewer.R")
+# もしくは、RStudio 上でスクリプトを開き、右上の 「Run App」 ボタンを押すと起動できます
 
 library(shiny)
 library(promises)
