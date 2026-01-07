@@ -1,0 +1,894 @@
+
+==== DebugTool7 source() トレース開始 ====
+開始時刻: 1767439554 
+trace(source) 設定完了
+
+=== SOURCE CALLED ===
+file = "C:/Users/user/Desktop/test7/debugTool7/launch_debugtool7.R" 
+getwd() = C:/Users/user/Desktop/test7/debugTool7/inst/shiny 
+呼び出しスタック:
+  [01] source("C:/Users/user/Desktop/test7/debugTool7/launch_debugtool7.R")
+  [02] .doTrace({
+   [02]     args <- as.list(match.call())
+   [02]     srcfile <- if ("file" %in% names(args)) 
+   [02]         args$file
+   [02]     else NA
+   [02]     wd <- getwd()
+   [02]     cat("\n=== SOURCE CALLED ===\n", file = trace_log, append = TRUE)
+   [02]     cat("file =", deparse(srcfile), "\n", file = trace_log, append = TRUE)
+   [02]     cat("getwd() =", wd, "\n", file = trace_log, append = TRUE)
+   [02]     cat("呼び出しスタック:\n", file = trace_log, append = TRUE)
+   [02]     calls <- sys.calls()
+   [02]     for (i in seq_along(calls)) {
+   [02]         cat(sprintf("  [%02d] %s\n", i, deparse(calls[[i]])), 
+   [02]             file = trace_log, append = TRUE)
+   [02]     }
+   [02]     cat("--------------------------------------------\n", file = trace_log, 
+   [02]         append = TRUE)
+   [02] })
+  [03] eval.parent(exprObj)
+  [04] eval(expr, p)
+  [05] eval(expr, p)
+--------------------------------------------
+
+=== SOURCE CALLED ===
+file = "R/load_data.R" 
+getwd() = C:/Users/user/Desktop/test7/debugTool7/inst/shiny 
+呼び出しスタック:
+  [01] source("C:/Users/user/Desktop/test7/debugTool7/launch_debugtool7.R")
+  [02] withVisible(eval(ei, envir))
+  [03] eval(ei, envir)
+  [04] eval(ei, envir)
+  [05] tryCatch({
+   [05]     shiny::runApp(appDir = app_dir)
+   [05]     cat("[INFO] Shiny アプリ終了: 正常終了\n")
+   [05] }, error = function(e) {
+   [05]     cat("[ERROR] Shiny アプリ起動中にエラーが発生しました:\n", 
+   [05]         e$message, "\n")
+   [05] })
+  [06] tryCatchList(expr, classes, parentenv, handlers)
+  [07] tryCatchOne(expr, names, parentenv, handlers[[1L]])
+  [08] doTryCatch(return(expr), name, parentenv, handler)
+  [09] shiny::runApp(appDir = app_dir)
+  [10] ..stacktraceoff..(captureStackTraces({
+   [10]     while (!.globals$stopped) {
+   [10]         ..stacktracefloor..(serviceApp())
+   [10]     }
+   [10] }))
+  [11] captureStackTraces({
+   [11]     while (!.globals$stopped) {
+   [11]         ..stacktracefloor..(serviceApp())
+   [11]     }
+   [11] })
+  [12] promises::with_promise_domain(createStackTracePromiseDomain(), 
+   [12]     expr)
+  [13] domain$wrapSync(expr)
+  [14] withCallingHandlers(expr, error = doCaptureStack)
+  [15] ..stacktracefloor..(serviceApp())
+  [16] serviceApp()
+  [17] service(timeout)
+  [18] run_now(timeoutMs/1000, all = FALSE)
+  [19] execCallbacks(timeoutSecs, all, loop$id)
+  [20] (function (req, cpp_callback) 
+   [20] {
+   [20]     resp <- if (is.null(private$app$call)) {
+   [20]         list(status = 404L, headers = list(`Content-Type` = "text/plain"), 
+   [20]             body = "404 Not Found\n")
+   [20]     }
+   [20]     else {
+   [20]         rookCall(private$app$call, req, req$.bodyData, seek(req$.bodyData))
+   [20]     }
+   [20]     clean_up <- function() {
+   [20]         if (!is.null(req$.bodyData)) {
+   [20]             close(req$.bodyData)
+   [20]         }
+   [20]         req$.bodyData <- NULL
+   [20]     }
+   [20]     if (is.promise(resp)) {
+   [20]         resp <- resp %...>% invokeCppCallback(., cpp_callback)
+   [20]         finally(resp, clean_up)
+   [20]     }
+   [20]     else {
+   [20]         on.exit(clean_up())
+   [20]         invokeCppCallback(resp, cpp_callback)
+   [20]     }
+   [20]     invisible()
+   [20] })(<environment>, <pointer: 0x00000256179b9c00>)
+  [21] rookCall(private$app$call, req, req$.bodyData, seek(req$.bodyData))
+  [22] tryCatch(compute(), error = function(e) compute_error <<- e)
+  [23] tryCatchList(expr, classes, parentenv, handlers)
+  [24] tryCatchOne(expr, names, parentenv, handlers[[1L]])
+  [25] doTryCatch(return(expr), name, parentenv, handler)
+  [26] compute()
+  [27] func(req)
+  [28] handler(req)
+  [29] hybrid_chain(hybrid_chain(withCallingHandlers(withLogErrors(handlers$invoke(req)), 
+   [29]     error = function(cond) {
+   [29]         sanitizeErrors <- getOption("shiny.sanitize.errors", 
+   [29]             FALSE)
+   [29]         if (inherits(cond, "shiny.custom.error") || !sanitizeErrors) {
+   [29]             stop(cond$message, call. = FALSE)
+   [29]         }
+   [29]         else {
+   [29]             stop(paste("An error has occurred. Check your logs or", 
+   [29]                 "contact the app author for clarification."), 
+   [29]                 call. = FALSE)
+   [29]         }
+   [29]     }), catch = function(err) {
+   [29]     httpResponse(status = 500L, content_type = "text/html; charset=UTF-8", 
+   [29]         content = as.character(htmltools::htmlTemplate(system_file("template", 
+   [29]             "error.html", package = "shiny"), message = conditionMessage(err))))
+   [29] }), function(resp) {
+   [29]     maybeInjectAutoreload(resp)
+   [29] })
+  [30] do()
+  [31] tryCatch({
+   [31]     captureStackTraces({
+   [31]         result <- withVisible(force(expr))
+   [31]         if (promises::is.promising(result$value)) {
+   [31]             p <- promise_chain(valueWithVisible(result), ..., 
+   [31]                 catch = catch, finally = finally)
+   [31]             runFinally <- FALSE
+   [31]             p
+   [31]         }
+   [31]         else {
+   [31]             result <- Reduce(function(v, func) {
+   [31]                 if (v$visible) {
+   [31]                   withVisible(func(v$value))
+   [31]                 }
+   [31]                 else {
+   [31]                   withVisible(func(invisible(v$value)))
+   [31]                 }
+   [31]             }, list(...), result)
+   [31]             valueWithVisible(result)
+   [31]         }
+   [31]     })
+   [31] }, error = function(e) {
+   [31]     if (!is.null(catch)) 
+   [31]         catch(e)
+   [31]     else stop(e)
+   [31] }, finally = if (runFinally && !is.null(finally)) finally())
+  [32] tryCatchList(expr, classes, parentenv, handlers)
+  [33] tryCatchOne(expr, names, parentenv, handlers[[1L]])
+  [34] doTryCatch(return(expr), name, parentenv, handler)
+  [35] captureStackTraces({
+   [35]     result <- withVisible(force(expr))
+   [35]     if (promises::is.promising(result$value)) {
+   [35]         p <- promise_chain(valueWithVisible(result), ..., catch = catch, 
+   [35]             finally = finally)
+   [35]         runFinally <- FALSE
+   [35]         p
+   [35]     }
+   [35]     else {
+   [35]         result <- Reduce(function(v, func) {
+   [35]             if (v$visible) {
+   [35]                 withVisible(func(v$value))
+   [35]             }
+   [35]             else {
+   [35]                 withVisible(func(invisible(v$value)))
+   [35]             }
+   [35]         }, list(...), result)
+   [35]         valueWithVisible(result)
+   [35]     }
+   [35] })
+  [36] promises::with_promise_domain(createStackTracePromiseDomain(), 
+   [36]     expr)
+  [37] domain$wrapSync(expr)
+  [38] withCallingHandlers(expr, error = doCaptureStack)
+  [39] withVisible(force(expr))
+  [40] force(expr)
+  [41] hybrid_chain(withCallingHandlers(withLogErrors(handlers$invoke(req)), 
+   [41]     error = function(cond) {
+   [41]         sanitizeErrors <- getOption("shiny.sanitize.errors", 
+   [41]             FALSE)
+   [41]         if (inherits(cond, "shiny.custom.error") || !sanitizeErrors) {
+   [41]             stop(cond$message, call. = FALSE)
+   [41]         }
+   [41]         else {
+   [41]             stop(paste("An error has occurred. Check your logs or", 
+   [41]                 "contact the app author for clarification."), 
+   [41]                 call. = FALSE)
+   [41]         }
+   [41]     }), catch = function(err) {
+   [41]     httpResponse(status = 500L, content_type = "text/html; charset=UTF-8", 
+   [41]         content = as.character(htmltools::htmlTemplate(system_file("template", 
+   [41]             "error.html", package = "shiny"), message = conditionMessage(err))))
+   [41] })
+  [42] do()
+  [43] tryCatch({
+   [43]     captureStackTraces({
+   [43]         result <- withVisible(force(expr))
+   [43]         if (promises::is.promising(result$value)) {
+   [43]             p <- promise_chain(valueWithVisible(result), ..., 
+   [43]                 catch = catch, finally = finally)
+   [43]             runFinally <- FALSE
+   [43]             p
+   [43]         }
+   [43]         else {
+   [43]             result <- Reduce(function(v, func) {
+   [43]                 if (v$visible) {
+   [43]                   withVisible(func(v$value))
+   [43]                 }
+   [43]                 else {
+   [43]                   withVisible(func(invisible(v$value)))
+   [43]                 }
+   [43]             }, list(...), result)
+   [43]             valueWithVisible(result)
+   [43]         }
+   [43]     })
+   [43] }, error = function(e) {
+   [43]     if (!is.null(catch)) 
+   [43]         catch(e)
+   [43]     else stop(e)
+   [43] }, finally = if (runFinally && !is.null(finally)) finally())
+  [44] tryCatchList(expr, classes, parentenv, handlers)
+  [45] tryCatchOne(expr, names, parentenv, handlers[[1L]])
+  [46] doTryCatch(return(expr), name, parentenv, handler)
+  [47] captureStackTraces({
+   [47]     result <- withVisible(force(expr))
+   [47]     if (promises::is.promising(result$value)) {
+   [47]         p <- promise_chain(valueWithVisible(result), ..., catch = catch, 
+   [47]             finally = finally)
+   [47]         runFinally <- FALSE
+   [47]         p
+   [47]     }
+   [47]     else {
+   [47]         result <- Reduce(function(v, func) {
+   [47]             if (v$visible) {
+   [47]                 withVisible(func(v$value))
+   [47]             }
+   [47]             else {
+   [47]                 withVisible(func(invisible(v$value)))
+   [47]             }
+   [47]         }, list(...), result)
+   [47]         valueWithVisible(result)
+   [47]     }
+   [47] })
+  [48] promises::with_promise_domain(createStackTracePromiseDomain(), 
+   [48]     expr)
+  [49] domain$wrapSync(expr)
+  [50] withCallingHandlers(expr, error = doCaptureStack)
+  [51] withVisible(force(expr))
+  [52] force(expr)
+  [53] withCallingHandlers(withLogErrors(handlers$invoke(req)), error = function(cond) {
+   [53]     sanitizeErrors <- getOption("shiny.sanitize.errors", FALSE)
+   [53]     if (inherits(cond, "shiny.custom.error") || !sanitizeErrors) {
+   [53]         stop(cond$message, call. = FALSE)
+   [53]     }
+   [53]     else {
+   [53]         stop(paste("An error has occurred. Check your logs or", 
+   [53]             "contact the app author for clarification."), call. = FALSE)
+   [53]     }
+   [53] })
+  [54] withLogErrors(handlers$invoke(req))
+  [55] withCallingHandlers({
+   [55]     result <- captureStackTraces(expr)
+   [55]     if (promises::is.promise(result)) {
+   [55]         result <- promises::catch(result, function(cond) {
+   [55]             if (cnd_inherits(cond, "shiny.silent.error")) {
+   [55]                 return()
+   [55]             }
+   [55]             if (isTRUE(getOption("show.error.messages"))) {
+   [55]                 printError(cond, full = full, offset = offset)
+   [55]             }
+   [55]         })
+   [55]     }
+   [55]     result
+   [55] }, error = function(cond) {
+   [55]     if (cnd_inherits(cond, "shiny.silent.error")) 
+   [55]         return()
+   [55]     if (isTRUE(getOption("show.error.messages"))) {
+   [55]         printError(cond, full = full, offset = offset)
+   [55]     }
+   [55] })
+  [56] captureStackTraces(expr)
+  [57] promises::with_promise_domain(createStackTracePromiseDomain(), 
+   [57]     expr)
+  [58] domain$wrapSync(expr)
+  [59] withCallingHandlers(expr, error = doCaptureStack)
+  [60] handlers$invoke(req)
+  [61] handler(...)
+  [62] handler(req)
+  [63] handler(req)
+  [64] uiHandlerSource()
+  [65] func(fname, ...)
+  [66] sourceUTF8(uiR, envir = new.env(parent = sharedEnv))
+  [67] eval(exprs, envir)
+  [68] eval(exprs, envir)
+  [69] ..stacktraceon..({
+   [69]     library(shiny)
+   [69]     library(plotly)
+   [69]     library(DT)
+   [69]     fluidPage(titlePanel("ローソク足＋オシレーター表示"), 
+   [69]         sidebarLayout(sidebarPanel(fileInput("file_csv", "CSVファイル選択", 
+   [69]             accept = ".csv"), dateRangeInput("date_range", "表示期間", 
+   [69]             start = Sys.Date() - 30, end = Sys.Date()), selectInput("color_incr", 
+   [69]             "陽線色", choices = c("黒", "赤", "緑"), selected = "黒"), 
+   [69]             selectInput("color_decr", "陰線色", choices = c("黒", 
+   [69]                 "赤", "緑"), selected = "黒"), checkboxGroupInput("indicators", 
+   [69]                 "表示オシレーター", choices = c("RSI", 
+   [69]                   "MACD", "SMA"), selected = c("RSI")), actionButton("save_cache", 
+   [69]                 "キャッシュ保存"), actionButton("clear_cache", 
+   [69]                 "キャッシュ削除"), hr(), verbatimTextOutput("debugInfo")), 
+   [69]             mainPanel(DTOutput("dataTable"), plotlyOutput("candlePlot"), 
+   [69]                 DTOutput("cacheTable"))))
+   [69]     library(shiny)
+   [69]     library(plotly)
+   [69]     library(TTR)
+   [69]     source("R/load_data.R")
+   [69]     source("R/preprocess_data.R")
+   [69]     source("R/plot_candlestick.R")
+   [69]     source("R/debug_functions.R")
+   [69]     function(input, output, session) {
+   [69]         loaded_data <- reactive({
+   [69]             req(input$file_csv)
+   [69]             df <- load_data(input$file_csv$datapath)
+   [69]             df <- preprocess_data(df)
+   [69]             check_columns(df, c("日付", "時間", "始値", 
+   [69]                 "高値", "安値", "終値", "出来高"))
+   [69]             df
+   [69]         })
+   [69]         filtered_data <- reactive({
+   [69]             df <- loaded_data()
+   [69]             df[df$DateTime >= input$date_range[1] & df$DateTime <= 
+   [69]                 input$date_range[2], ]
+   [69]         })
+   [69]         output$dataTable <- renderDT({
+   [69]             filtered_data()
+   [69]         })
+   [69]         output$candlePlot <- renderPlotly({
+   [69]             df <- filtered_data()
+   [69]             req(df)
+   [69]             p <- plot_ly(df, x = ~DateTime, type = "candlestick", 
+   [69]                 open = ~始値, high = ~高値, low = ~安値, 
+   [69]                 close = ~終値, increasing = list(line = list(color = input$color_incr)), 
+   [69]                 decreasing = list(line = list(color = input$color_decr)))
+   [69]             if ("RSI" %in% input$indicators) {
+   [69]                 rsi <- RSI(df$終値, n = 14)
+   [69]                 p <- add_lines(p, x = df$DateTime, y = rsi, yaxis = "y2", 
+   [69]                   name = "RSI", line = list(color = "blue"))
+   [69]             }
+   [69]             if ("SMA" %in% input$indicators) {
+   [69]                 sma <- SMA(df$終値, n = 20)
+   [69]                 p <- add_lines(p, x = df$DateTime, y = sma, name = "SMA", 
+   [69]                   line = list(color = "orange"))
+   [69]             }
+   [69]             if ("MACD" %in% input$indicators) {
+   [69]                 macd_vals <- MACD(df$終値)
+   [69]                 p <- add_lines(p, x = df$DateTime, y = macd_vals$macd, 
+   [69]                   name = "MACD", line = list(color = "green"))
+   [69]             }
+   [69]             layout(p, yaxis2 = list(overlaying = "y", side = "right", 
+   [69]                 showgrid = FALSE))
+   [69]         })
+   [69]         observeEvent(input$save_cache, {
+   [69]             df <- loaded_data()
+   [69]             cache_path <- file.path("data_cache", paste0(tools::file_path_sans_ext(input$file_csv$name), 
+   [69]                 ".rds"))
+   [69]             saveRDS(df, cache_path)
+   [69]             log_debug(paste("キャッシュ保存:", cache_path))
+   [69]         })
+   [69]         observeEvent(input$clear_cache, {
+   [69]             files <- list.files("data_cache", full.names = TRUE)
+   [69]             file.remove(files)
+   [69]             log_debug("キャッシュ削除")
+   [69]         })
+   [69]         output$cacheTable <- renderDT({
+   [69]             files <- list.files("data_cache", full.names = TRUE)
+   [69]             data.frame(File = basename(files))
+   [69]         })
+   [69]         output$debugInfo <- renderPrint({
+   [69]             list(LoadedRows = nrow(loaded_data()), FilteredRows = nrow(filtered_data()), 
+   [69]                 SelectedIndicators = input$indicators, CacheFiles = list.files("data_cache"))
+   [69]         })
+   [69]     }
+   [69]     shinyApp(ui, server)
+   [69] })
+  [70] source("R/load_data.R")
+  [71] .doTrace({
+   [71]     args <- as.list(match.call())
+   [71]     srcfile <- if ("file" %in% names(args)) 
+   [71]         args$file
+   [71]     else NA
+   [71]     wd <- getwd()
+   [71]     cat("\n=== SOURCE CALLED ===\n", file = trace_log, append = TRUE)
+   [71]     cat("file =", deparse(srcfile), "\n", file = trace_log, append = TRUE)
+   [71]     cat("getwd() =", wd, "\n", file = trace_log, append = TRUE)
+   [71]     cat("呼び出しスタック:\n", file = trace_log, append = TRUE)
+   [71]     calls <- sys.calls()
+   [71]     for (i in seq_along(calls)) {
+   [71]         cat(sprintf("  [%02d] %s\n", i, deparse(calls[[i]])), 
+   [71]             file = trace_log, append = TRUE)
+   [71]     }
+   [71]     cat("--------------------------------------------\n", file = trace_log, 
+   [71]         append = TRUE)
+   [71] })
+  [72] eval.parent(exprObj)
+  [73] eval(expr, p)
+  [74] eval(expr, p)
+--------------------------------------------
+
+=== SOURCE CALLED ===
+file = "C:/Users/user/Desktop/test7/debugTool7/launch_debugtool7.R" 
+getwd() = C:/Users/user/Desktop/test7/debugTool7/inst/shiny 
+呼び出しスタック:
+  [01] source("C:/Users/user/Desktop/test7/debugTool7/launch_debugtool7.R")
+  [02] .doTrace({
+   [02]     args <- as.list(match.call())
+   [02]     srcfile <- if ("file" %in% names(args)) 
+   [02]         args$file
+   [02]     else NA
+   [02]     wd <- getwd()
+   [02]     cat("\n=== SOURCE CALLED ===\n", file = trace_log, append = TRUE)
+   [02]     cat("file =", deparse(srcfile), "\n", file = trace_log, append = TRUE)
+   [02]     cat("getwd() =", wd, "\n", file = trace_log, append = TRUE)
+   [02]     cat("呼び出しスタック:\n", file = trace_log, append = TRUE)
+   [02]     calls <- sys.calls()
+   [02]     for (i in seq_along(calls)) {
+   [02]         cat(sprintf("  [%02d] %s\n", i, deparse(calls[[i]])), 
+   [02]             file = trace_log, append = TRUE)
+   [02]     }
+   [02]     cat("--------------------------------------------\n", file = trace_log, 
+   [02]         append = TRUE)
+   [02] })
+  [03] eval.parent(exprObj)
+  [04] eval(expr, p)
+  [05] eval(expr, p)
+--------------------------------------------
+
+=== SOURCE CALLED ===
+file = "R/load_data.R" 
+getwd() = C:/Users/user/Desktop/test7/debugTool7/inst/shiny 
+呼び出しスタック:
+  [01] source("C:/Users/user/Desktop/test7/debugTool7/launch_debugtool7.R")
+  [02] withVisible(eval(ei, envir))
+  [03] eval(ei, envir)
+  [04] eval(ei, envir)
+  [05] tryCatch({
+   [05]     shiny::runApp(appDir = app_dir)
+   [05]     cat("[INFO] Shiny アプリ終了: 正常終了\n")
+   [05] }, error = function(e) {
+   [05]     cat("[ERROR] Shiny アプリ起動中にエラーが発生しました:\n", 
+   [05]         e$message, "\n")
+   [05] })
+  [06] tryCatchList(expr, classes, parentenv, handlers)
+  [07] tryCatchOne(expr, names, parentenv, handlers[[1L]])
+  [08] doTryCatch(return(expr), name, parentenv, handler)
+  [09] shiny::runApp(appDir = app_dir)
+  [10] ..stacktraceoff..(captureStackTraces({
+   [10]     while (!.globals$stopped) {
+   [10]         ..stacktracefloor..(serviceApp())
+   [10]     }
+   [10] }))
+  [11] captureStackTraces({
+   [11]     while (!.globals$stopped) {
+   [11]         ..stacktracefloor..(serviceApp())
+   [11]     }
+   [11] })
+  [12] promises::with_promise_domain(createStackTracePromiseDomain(), 
+   [12]     expr)
+  [13] domain$wrapSync(expr)
+  [14] withCallingHandlers(expr, error = doCaptureStack)
+  [15] ..stacktracefloor..(serviceApp())
+  [16] serviceApp()
+  [17] service(timeout)
+  [18] run_now(timeoutMs/1000, all = FALSE)
+  [19] execCallbacks(timeoutSecs, all, loop$id)
+  [20] (function (req, cpp_callback) 
+   [20] {
+   [20]     resp <- if (is.null(private$app$call)) {
+   [20]         list(status = 404L, headers = list(`Content-Type` = "text/plain"), 
+   [20]             body = "404 Not Found\n")
+   [20]     }
+   [20]     else {
+   [20]         rookCall(private$app$call, req, req$.bodyData, seek(req$.bodyData))
+   [20]     }
+   [20]     clean_up <- function() {
+   [20]         if (!is.null(req$.bodyData)) {
+   [20]             close(req$.bodyData)
+   [20]         }
+   [20]         req$.bodyData <- NULL
+   [20]     }
+   [20]     if (is.promise(resp)) {
+   [20]         resp <- resp %...>% invokeCppCallback(., cpp_callback)
+   [20]         finally(resp, clean_up)
+   [20]     }
+   [20]     else {
+   [20]         on.exit(clean_up())
+   [20]         invokeCppCallback(resp, cpp_callback)
+   [20]     }
+   [20]     invisible()
+   [20] })(<environment>, <pointer: 0x0000025617b0a920>)
+  [21] rookCall(private$app$call, req, req$.bodyData, seek(req$.bodyData))
+  [22] tryCatch(compute(), error = function(e) compute_error <<- e)
+  [23] tryCatchList(expr, classes, parentenv, handlers)
+  [24] tryCatchOne(expr, names, parentenv, handlers[[1L]])
+  [25] doTryCatch(return(expr), name, parentenv, handler)
+  [26] compute()
+  [27] func(req)
+  [28] handler(req)
+  [29] hybrid_chain(hybrid_chain(withCallingHandlers(withLogErrors(handlers$invoke(req)), 
+   [29]     error = function(cond) {
+   [29]         sanitizeErrors <- getOption("shiny.sanitize.errors", 
+   [29]             FALSE)
+   [29]         if (inherits(cond, "shiny.custom.error") || !sanitizeErrors) {
+   [29]             stop(cond$message, call. = FALSE)
+   [29]         }
+   [29]         else {
+   [29]             stop(paste("An error has occurred. Check your logs or", 
+   [29]                 "contact the app author for clarification."), 
+   [29]                 call. = FALSE)
+   [29]         }
+   [29]     }), catch = function(err) {
+   [29]     httpResponse(status = 500L, content_type = "text/html; charset=UTF-8", 
+   [29]         content = as.character(htmltools::htmlTemplate(system_file("template", 
+   [29]             "error.html", package = "shiny"), message = conditionMessage(err))))
+   [29] }), function(resp) {
+   [29]     maybeInjectAutoreload(resp)
+   [29] })
+  [30] do()
+  [31] tryCatch({
+   [31]     captureStackTraces({
+   [31]         result <- withVisible(force(expr))
+   [31]         if (promises::is.promising(result$value)) {
+   [31]             p <- promise_chain(valueWithVisible(result), ..., 
+   [31]                 catch = catch, finally = finally)
+   [31]             runFinally <- FALSE
+   [31]             p
+   [31]         }
+   [31]         else {
+   [31]             result <- Reduce(function(v, func) {
+   [31]                 if (v$visible) {
+   [31]                   withVisible(func(v$value))
+   [31]                 }
+   [31]                 else {
+   [31]                   withVisible(func(invisible(v$value)))
+   [31]                 }
+   [31]             }, list(...), result)
+   [31]             valueWithVisible(result)
+   [31]         }
+   [31]     })
+   [31] }, error = function(e) {
+   [31]     if (!is.null(catch)) 
+   [31]         catch(e)
+   [31]     else stop(e)
+   [31] }, finally = if (runFinally && !is.null(finally)) finally())
+  [32] tryCatchList(expr, classes, parentenv, handlers)
+  [33] tryCatchOne(expr, names, parentenv, handlers[[1L]])
+  [34] doTryCatch(return(expr), name, parentenv, handler)
+  [35] captureStackTraces({
+   [35]     result <- withVisible(force(expr))
+   [35]     if (promises::is.promising(result$value)) {
+   [35]         p <- promise_chain(valueWithVisible(result), ..., catch = catch, 
+   [35]             finally = finally)
+   [35]         runFinally <- FALSE
+   [35]         p
+   [35]     }
+   [35]     else {
+   [35]         result <- Reduce(function(v, func) {
+   [35]             if (v$visible) {
+   [35]                 withVisible(func(v$value))
+   [35]             }
+   [35]             else {
+   [35]                 withVisible(func(invisible(v$value)))
+   [35]             }
+   [35]         }, list(...), result)
+   [35]         valueWithVisible(result)
+   [35]     }
+   [35] })
+  [36] promises::with_promise_domain(createStackTracePromiseDomain(), 
+   [36]     expr)
+  [37] domain$wrapSync(expr)
+  [38] withCallingHandlers(expr, error = doCaptureStack)
+  [39] withVisible(force(expr))
+  [40] force(expr)
+  [41] hybrid_chain(withCallingHandlers(withLogErrors(handlers$invoke(req)), 
+   [41]     error = function(cond) {
+   [41]         sanitizeErrors <- getOption("shiny.sanitize.errors", 
+   [41]             FALSE)
+   [41]         if (inherits(cond, "shiny.custom.error") || !sanitizeErrors) {
+   [41]             stop(cond$message, call. = FALSE)
+   [41]         }
+   [41]         else {
+   [41]             stop(paste("An error has occurred. Check your logs or", 
+   [41]                 "contact the app author for clarification."), 
+   [41]                 call. = FALSE)
+   [41]         }
+   [41]     }), catch = function(err) {
+   [41]     httpResponse(status = 500L, content_type = "text/html; charset=UTF-8", 
+   [41]         content = as.character(htmltools::htmlTemplate(system_file("template", 
+   [41]             "error.html", package = "shiny"), message = conditionMessage(err))))
+   [41] })
+  [42] do()
+  [43] tryCatch({
+   [43]     captureStackTraces({
+   [43]         result <- withVisible(force(expr))
+   [43]         if (promises::is.promising(result$value)) {
+   [43]             p <- promise_chain(valueWithVisible(result), ..., 
+   [43]                 catch = catch, finally = finally)
+   [43]             runFinally <- FALSE
+   [43]             p
+   [43]         }
+   [43]         else {
+   [43]             result <- Reduce(function(v, func) {
+   [43]                 if (v$visible) {
+   [43]                   withVisible(func(v$value))
+   [43]                 }
+   [43]                 else {
+   [43]                   withVisible(func(invisible(v$value)))
+   [43]                 }
+   [43]             }, list(...), result)
+   [43]             valueWithVisible(result)
+   [43]         }
+   [43]     })
+   [43] }, error = function(e) {
+   [43]     if (!is.null(catch)) 
+   [43]         catch(e)
+   [43]     else stop(e)
+   [43] }, finally = if (runFinally && !is.null(finally)) finally())
+  [44] tryCatchList(expr, classes, parentenv, handlers)
+  [45] tryCatchOne(expr, names, parentenv, handlers[[1L]])
+  [46] doTryCatch(return(expr), name, parentenv, handler)
+  [47] captureStackTraces({
+   [47]     result <- withVisible(force(expr))
+   [47]     if (promises::is.promising(result$value)) {
+   [47]         p <- promise_chain(valueWithVisible(result), ..., catch = catch, 
+   [47]             finally = finally)
+   [47]         runFinally <- FALSE
+   [47]         p
+   [47]     }
+   [47]     else {
+   [47]         result <- Reduce(function(v, func) {
+   [47]             if (v$visible) {
+   [47]                 withVisible(func(v$value))
+   [47]             }
+   [47]             else {
+   [47]                 withVisible(func(invisible(v$value)))
+   [47]             }
+   [47]         }, list(...), result)
+   [47]         valueWithVisible(result)
+   [47]     }
+   [47] })
+  [48] promises::with_promise_domain(createStackTracePromiseDomain(), 
+   [48]     expr)
+  [49] domain$wrapSync(expr)
+  [50] withCallingHandlers(expr, error = doCaptureStack)
+  [51] withVisible(force(expr))
+  [52] force(expr)
+  [53] withCallingHandlers(withLogErrors(handlers$invoke(req)), error = function(cond) {
+   [53]     sanitizeErrors <- getOption("shiny.sanitize.errors", FALSE)
+   [53]     if (inherits(cond, "shiny.custom.error") || !sanitizeErrors) {
+   [53]         stop(cond$message, call. = FALSE)
+   [53]     }
+   [53]     else {
+   [53]         stop(paste("An error has occurred. Check your logs or", 
+   [53]             "contact the app author for clarification."), call. = FALSE)
+   [53]     }
+   [53] })
+  [54] withLogErrors(handlers$invoke(req))
+  [55] withCallingHandlers({
+   [55]     result <- captureStackTraces(expr)
+   [55]     if (promises::is.promise(result)) {
+   [55]         result <- promises::catch(result, function(cond) {
+   [55]             if (cnd_inherits(cond, "shiny.silent.error")) {
+   [55]                 return()
+   [55]             }
+   [55]             if (isTRUE(getOption("show.error.messages"))) {
+   [55]                 printError(cond, full = full, offset = offset)
+   [55]             }
+   [55]         })
+   [55]     }
+   [55]     result
+   [55] }, error = function(cond) {
+   [55]     if (cnd_inherits(cond, "shiny.silent.error")) 
+   [55]         return()
+   [55]     if (isTRUE(getOption("show.error.messages"))) {
+   [55]         printError(cond, full = full, offset = offset)
+   [55]     }
+   [55] })
+  [56] captureStackTraces(expr)
+  [57] promises::with_promise_domain(createStackTracePromiseDomain(), 
+   [57]     expr)
+  [58] domain$wrapSync(expr)
+  [59] withCallingHandlers(expr, error = doCaptureStack)
+  [60] handlers$invoke(req)
+  [61] handler(...)
+  [62] handler(req)
+  [63] handler(req)
+  [64] uiHandlerSource()
+  [65] func(fname, ...)
+  [66] sourceUTF8(uiR, envir = new.env(parent = sharedEnv))
+  [67] eval(exprs, envir)
+  [68] eval(exprs, envir)
+  [69] ..stacktraceon..({
+   [69]     library(shiny)
+   [69]     library(plotly)
+   [69]     library(DT)
+   [69]     fluidPage(titlePanel("ローソク足＋オシレーター表示"), 
+   [69]         sidebarLayout(sidebarPanel(fileInput("file_csv", "CSVファイル選択", 
+   [69]             accept = ".csv"), dateRangeInput("date_range", "表示期間", 
+   [69]             start = Sys.Date() - 30, end = Sys.Date()), selectInput("color_incr", 
+   [69]             "陽線色", choices = c("黒", "赤", "緑"), selected = "黒"), 
+   [69]             selectInput("color_decr", "陰線色", choices = c("黒", 
+   [69]                 "赤", "緑"), selected = "黒"), checkboxGroupInput("indicators", 
+   [69]                 "表示オシレーター", choices = c("RSI", 
+   [69]                   "MACD", "SMA"), selected = c("RSI")), actionButton("save_cache", 
+   [69]                 "キャッシュ保存"), actionButton("clear_cache", 
+   [69]                 "キャッシュ削除"), hr(), verbatimTextOutput("debugInfo")), 
+   [69]             mainPanel(DTOutput("dataTable"), plotlyOutput("candlePlot"), 
+   [69]                 DTOutput("cacheTable"))))
+   [69]     library(shiny)
+   [69]     library(plotly)
+   [69]     library(TTR)
+   [69]     source("R/load_data.R")
+   [69]     source("R/preprocess_data.R")
+   [69]     source("R/plot_candlestick.R")
+   [69]     source("R/debug_functions.R")
+   [69]     function(input, output, session) {
+   [69]         loaded_data <- reactive({
+   [69]             req(input$file_csv)
+   [69]             df <- load_data(input$file_csv$datapath)
+   [69]             df <- preprocess_data(df)
+   [69]             check_columns(df, c("日付", "時間", "始値", 
+   [69]                 "高値", "安値", "終値", "出来高"))
+   [69]             df
+   [69]         })
+   [69]         filtered_data <- reactive({
+   [69]             df <- loaded_data()
+   [69]             df[df$DateTime >= input$date_range[1] & df$DateTime <= 
+   [69]                 input$date_range[2], ]
+   [69]         })
+   [69]         output$dataTable <- renderDT({
+   [69]             filtered_data()
+   [69]         })
+   [69]         output$candlePlot <- renderPlotly({
+   [69]             df <- filtered_data()
+   [69]             req(df)
+   [69]             p <- plot_ly(df, x = ~DateTime, type = "candlestick", 
+   [69]                 open = ~始値, high = ~高値, low = ~安値, 
+   [69]                 close = ~終値, increasing = list(line = list(color = input$color_incr)), 
+   [69]                 decreasing = list(line = list(color = input$color_decr)))
+   [69]             if ("RSI" %in% input$indicators) {
+   [69]                 rsi <- RSI(df$終値, n = 14)
+   [69]                 p <- add_lines(p, x = df$DateTime, y = rsi, yaxis = "y2", 
+   [69]                   name = "RSI", line = list(color = "blue"))
+   [69]             }
+   [69]             if ("SMA" %in% input$indicators) {
+   [69]                 sma <- SMA(df$終値, n = 20)
+   [69]                 p <- add_lines(p, x = df$DateTime, y = sma, name = "SMA", 
+   [69]                   line = list(color = "orange"))
+   [69]             }
+   [69]             if ("MACD" %in% input$indicators) {
+   [69]                 macd_vals <- MACD(df$終値)
+   [69]                 p <- add_lines(p, x = df$DateTime, y = macd_vals$macd, 
+   [69]                   name = "MACD", line = list(color = "green"))
+   [69]             }
+   [69]             layout(p, yaxis2 = list(overlaying = "y", side = "right", 
+   [69]                 showgrid = FALSE))
+   [69]         })
+   [69]         observeEvent(input$save_cache, {
+   [69]             df <- loaded_data()
+   [69]             cache_path <- file.path("data_cache", paste0(tools::file_path_sans_ext(input$file_csv$name), 
+   [69]                 ".rds"))
+   [69]             saveRDS(df, cache_path)
+   [69]             log_debug(paste("キャッシュ保存:", cache_path))
+   [69]         })
+   [69]         observeEvent(input$clear_cache, {
+   [69]             files <- list.files("data_cache", full.names = TRUE)
+   [69]             file.remove(files)
+   [69]             log_debug("キャッシュ削除")
+   [69]         })
+   [69]         output$cacheTable <- renderDT({
+   [69]             files <- list.files("data_cache", full.names = TRUE)
+   [69]             data.frame(File = basename(files))
+   [69]         })
+   [69]         output$debugInfo <- renderPrint({
+   [69]             list(LoadedRows = nrow(loaded_data()), FilteredRows = nrow(filtered_data()), 
+   [69]                 SelectedIndicators = input$indicators, CacheFiles = list.files("data_cache"))
+   [69]         })
+   [69]     }
+   [69]     shinyApp(ui, server)
+   [69] })
+  [70] source("R/load_data.R")
+  [71] .doTrace({
+   [71]     args <- as.list(match.call())
+   [71]     srcfile <- if ("file" %in% names(args)) 
+   [71]         args$file
+   [71]     else NA
+   [71]     wd <- getwd()
+   [71]     cat("\n=== SOURCE CALLED ===\n", file = trace_log, append = TRUE)
+   [71]     cat("file =", deparse(srcfile), "\n", file = trace_log, append = TRUE)
+   [71]     cat("getwd() =", wd, "\n", file = trace_log, append = TRUE)
+   [71]     cat("呼び出しスタック:\n", file = trace_log, append = TRUE)
+   [71]     calls <- sys.calls()
+   [71]     for (i in seq_along(calls)) {
+   [71]         cat(sprintf("  [%02d] %s\n", i, deparse(calls[[i]])), 
+   [71]             file = trace_log, append = TRUE)
+   [71]     }
+   [71]     cat("--------------------------------------------\n", file = trace_log, 
+   [71]         append = TRUE)
+   [71] })
+  [72] eval.parent(exprObj)
+  [73] eval(expr, p)
+  [74] eval(expr, p)
+--------------------------------------------
+
+==== DebugTool7 source() トレース開始 ====
+開始時刻: 1767666989 
+trace(source) 設定完了
+
+==== DebugTool7 source() トレース開始 ====
+開始時刻: 1767671433 
+trace(source) 設定完了
+
+==== DebugTool7 source() トレース開始 ====
+開始時刻: 1767671609 
+trace(source) 設定完了
+
+==== DebugTool7 source() トレース開始 ====
+開始時刻: 1767677191 
+trace(source) 設定完了
+
+==== DebugTool7 source() トレース開始 ====
+開始時刻: 1767677436 
+trace(source) 設定完了
+
+==== DebugTool7 source() トレース開始 ====
+開始時刻: 1767677822 
+trace(source) 設定完了
+
+==== DebugTool7 source() トレース開始 ====
+開始時刻: 1767677930 
+trace(source) 設定完了
+
+==== DebugTool7 source() トレース開始 ====
+開始時刻: 1767678870 
+trace(source) 設定完了
+
+==== DebugTool7 source() トレース開始 ====
+開始時刻: 1767684715 
+trace(source) 設定完了
+
+==== DebugTool7 source() トレース開始 ====
+開始時刻: 1767685287 
+trace(source) 設定完了
+
+==== DebugTool7 source() トレース開始 ====
+開始時刻: 1767688344 
+trace(source) 設定完了
+
+==== DebugTool7 source() トレース開始 ====
+開始時刻: 1767689465 
+trace(source) 設定完了
+
+==== DebugTool7 source() トレース開始 ====
+開始時刻: 1767690295 
+trace(source) 設定完了
+
+==== DebugTool7 source() トレース開始 ====
+開始時刻: 1767690561 
+trace(source) 設定完了
+
+==== DebugTool7 source() トレース開始 ====
+開始時刻: 1767691125 
+trace(source) 設定完了
+
+==== DebugTool7 source() トレース開始 ====
+開始時刻: 1767691589 
+trace(source) 設定完了
+
+==== DebugTool7 source() トレース開始 ====
+開始時刻: 1767692675 
+trace(source) 設定完了
+
+==== DebugTool7 source() トレース開始 ====
+開始時刻: 1767694503 
+trace(source) 設定完了
+
+==== DebugTool7 source() トレース開始 ====
+開始時刻: 1767694856 
+trace(source) 設定完了
+
+==== DebugTool7 source() トレース開始 ====
+開始時刻: 1767695295 
+trace(source) 設定完了

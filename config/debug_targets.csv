@@ -1,0 +1,117 @@
+C:/Users/user/Desktop/test7/debugTool7/config/debug_targets.csv
+task,enabled,description
+devtools_check,TRUE,パッケージ構文と依存関係のチェック
+devtools_test,TRUE,testthatによる自動テスト実行
+lintr,TRUE,コード品質検査（lint）
+styler,TRUE,コード自動整形
+safe_source,TRUE,Rフォルダ内のスクリプト安全ロード
+
+
+#実行結果
+「> source("C:/Users/user/Desktop/test7/debugTool7/launch_debugtool7.R")
+
+=== DebugTool7 起動準備完了 ===
+プロジェクトルート : C:/Users/user/Desktop/test7/debugTool7 
+Shiny ディレクトリ : C:/Users/user/Desktop/test7/debugTool7/inst/shiny 
+起動ユーザー       : user 
+R / RStudio バージョン : 4 5.1 / 2025.9.2.418 
+起動日時           : 1767508702 
+===============================
+
+[INFO] setwd() により実行ディレクトリを切り替えました:
+ C:/Users/user/Desktop/test7/debugTool7/inst/shiny 
+
+要求されたパッケージ shiny をロード中です
+警告: パッケージ ‘shiny’ はバージョン 4.5.2 の R の下で造られました
+
+Listening on http://127.0.0.1:7918
+警告: パッケージ ‘plotly’ はバージョン 4.5.2 の R の下で造られました
+要求されたパッケージ ggplot2 をロード中です
+警告: パッケージ ‘ggplot2’ はバージョン 4.5.2 の R の下で造られました
+
+次のパッケージを付け加えます: ‘plotly’
+
+以下のオブジェクトは ‘package:ggplot2’ からマスクされています:
+
+    last_plot
+
+以下のオブジェクトは ‘package:stats’ からマスクされています:
+
+    filter
+
+以下のオブジェクトは ‘package:graphics’ からマスクされています:
+
+    layout
+
+
+次のパッケージを付け加えます: ‘DT’
+
+以下のオブジェクトは ‘package:shiny’ からマスクされています:
+
+    dataTableOutput, renderDataTable
+
+Warning in file(filename, "r", encoding = encoding) :
+  ファイル 'R/load_data.R' を開くことができません: No such file or directory
+警告: Error in file: コネクションを開くことができません
+  71: file
+  70: source
+   9: shiny::runApp
+   8: doTryCatch [C:/Users/user/Desktop/test7/debugTool7/launch_debugtool7.R#24]
+   7: tryCatchOne
+   6: tryCatchList
+   5: tryCatch
+   4: eval [C:/Users/user/Desktop/test7/debugTool7/launch_debugtool7.R#23]
+   3: eval
+   1: source
+Warning in file(filename, "r", encoding = encoding) :
+  ファイル 'R/load_data.R' を開くことができません: No such file or directory
+警告: Error in file: コネクションを開くことができません
+  71: file
+  70: source
+   9: shiny::runApp
+   8: doTryCatch [C:/Users/user/Desktop/test7/debugTool7/launch_debugtool7.R#24]
+   7: tryCatchOne
+   6: tryCatchList
+   5: tryCatch
+   4: eval [C:/Users/user/Desktop/test7/debugTool7/launch_debugtool7.R#23]
+   3: eval
+   1: source
+Warning in file(filename, "r", encoding = encoding) :
+  ファイル 'R/load_data.R' を開くことができません: No such file or directory
+警告: Error in file: コネクションを開くことができません
+  71: file
+  70: source
+   9: shiny::runApp
+   8: doTryCatch [C:/Users/user/Desktop/test7/debugTool7/launch_debugtool7.R#24]
+   7: tryCatchOne
+   6: tryCatchList
+   5: tryCatch
+   4: eval [C:/Users/user/Desktop/test7/debugTool7/launch_debugtool7.R#23]
+   3: eval
+   1: source
+Warning in file(filename, "r", encoding = encoding) :
+  ファイル 'R/load_data.R' を開くことができません: No such file or directory
+警告: Error in file: コネクションを開くことができません
+  71: file
+  70: source
+   9: shiny::runApp
+   8: doTryCatch [C:/Users/user/Desktop/test7/debugTool7/launch_debugtool7.R#24]
+   7: tryCatchOne
+   6: tryCatchList
+   5: tryCatch
+   4: eval [C:/Users/user/Desktop/test7/debugTool7/launch_debugtool7.R#23]
+   3: eval
+   1: source
+Warning in file(filename, "r", encoding = encoding) :
+  ファイル 'R/load_data.R' を開くことができません: No such file or directory
+警告: Error in file: コネクションを開くことができません
+  71: file
+  70: source
+   9: shiny::runApp
+   8: doTryCatch [C:/Users/user/Desktop/test7/debugTool7/launch_debugtool7.R#24]
+   7: tryCatchOne
+   6: tryCatchList
+   5: tryCatch
+   4: eval [C:/Users/user/Desktop/test7/debugTool7/launch_debugtool7.R#23]
+   3: eval
+   1: source」

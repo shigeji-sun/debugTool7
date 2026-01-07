@@ -1,0 +1,8 @@
+#C:/Users/user/Desktop/test7/debugTool7/www/custom_tree.css
+/* フォルダ・ファイルアイコン表示 */
+.shiny-tree li.folder > .shiny-tree-node-label::before {
+  content: "\1F4C1 "; /* 📁 */
+}
+.shiny-tree li.file > .shiny-tree-node-label::before {
+  content: "\1F4C4 "; /* 📄 */
+}

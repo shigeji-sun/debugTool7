@@ -1,4 +1,5 @@
 #C:/Users/user/Desktop/test7/debugTool7/R/load_data.R
+#実行コード：source("C:/Users/user/Desktop/test7/debugTool7/launch_debugtool7.R")
 #ディレクトリ構成（最終版） 
 # DebugTool7/
 # ├─ app.R

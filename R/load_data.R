@@ -1,72 +1,62 @@
-#C:/Users/user/Desktop/test7/debugTool7/R/load_data.R
-# 【②】既存ファイル修正：R/load_data.R
-# 
-# キャッシュ連動および黒単色ローソク足対応（全体改訂版）
-# ============================================================
-# DebugTool7: キャッシュ対応データ読込＆黒単色チャート版
-# ============================================================
 
-library(dplyr)
-library(lubridate)
-library(bigmemory)
-library(plotly)
+# C:/Users/user/Desktop/test7/debugTool7/R/load_data.R
+# C:/Users/user/Desktop/test7/debugTool7/R/load_data.R
+# ===============================================================
+# load_data.R : CSV 読込＋列整形処理
+# ===============================================================
+# 目的：
+#   ・Shiny側でアップロードされたCSVを安全に読み込む
+#   ・日付・時間を統合して DateTime 列を生成
+#   ・列名を統一（日本語／英語混在に対応）
 
-# キャッシュディレクトリ作成
-get_cache_dir <- function() {
-  cache_dir <- file.path(getwd(), "data_cache")
-  if (!dir.exists(cache_dir)) dir.create(cache_dir)
-  cache_dir
-}
-
-# キャッシュファイルパス生成
-get_cache_path <- function(file_path, time_value = 1, time_unit = "minutes") {
-  file_name <- basename(file_path)
-  name_base <- tools::file_path_sans_ext(file_name)
-  cache_dir <- get_cache_dir()
-  file.path(cache_dir, sprintf("%s_%s%s_cached.rds", 
-                               name_base, time_value, substr(time_unit, 1, 1)))
-}
-
-# CSV またはキャッシュ読み込み関数
 load_data <- function(file_path) {
-  if (!file.exists(file_path)) {
-    stop(paste("ファイルが存在しません:", file_path))
-  }
-  df <- read.csv(file_path, stringsAsFactors = FALSE)
-  return(df)
-}
-
-
-  
   start_time <- Sys.time()
-  message("▶ 新規データ読込: ", basename(file_path))
+  message("[INFO] データ読み込み開始: ", file_path)
   
-  raw_data <- read.csv(file_path, stringsAsFactors = FALSE, header = TRUE)
+  # --- CSV 読込 ---
+  raw_data <- tryCatch({
+    read.csv(file_path, stringsAsFactors = FALSE, fileEncoding = "UTF-8-BOM")
+  }, error = function(e) {
+    stop(paste("CSVファイルの読込に失敗しました:", e$message))
+  })
   
-  # 列名統一
-  colnames(raw_data) <- c("Date", "Time", "Open", "High", "Low", "Close", "Volume")
+  # --- 列名の標準化 ---
+  colnames(raw_data) <- gsub("\\s+", "", colnames(raw_data))
+  names(raw_data) <- sub("Date", "日付", names(raw_data))
+  names(raw_data) <- sub("Time", "時間", names(raw_data))
+  names(raw_data) <- sub("Open", "始値", names(raw_data))
+  names(raw_data) <- sub("High", "高値", names(raw_data))
+  names(raw_data) <- sub("Low", "安値", names(raw_data))
+  names(raw_data) <- sub("Close", "終値", names(raw_data))
+  names(raw_data) <- sub("Volume", "出来高", names(raw_data))
   
-  # 数値変換
-  raw_data <- raw_data %>%
-    mutate(across(c(Open, High, Low, Close, Volume), as.numeric))
+  # --- 日付・時間列の統合 ---
+  if (all(c("日付", "時間") %in% names(raw_data))) {
+    raw_data$DateTime <- as.POSIXct(
+      paste(raw_data$日付, raw_data$時間),
+      tz = "UTC", format = "%Y-%m-%d %H:%M:%S"
+    )
+  } else if ("日付" %in% names(raw_data)) {
+    raw_data$DateTime <- as.POSIXct(raw_data$日付, tz = "UTC")
+  } else {
+    stop("日付／時間列が見つかりません。")
+  }
   
-  # 日時生成
-  date_part <- as.Date(raw_data$Date)
-  time_part <- format(as.POSIXct(raw_data$Time), "%H:%M:%S")
-  raw_data$datetime <- as.POSIXct(paste(date_part, time_part), format="%Y-%m-%d %H:%M:%S", tz="Asia/Tokyo")
-  raw_data <- raw_data[complete.cases(raw_data$datetime), ]
+  # --- データ型変換 ---
+  numeric_cols <- intersect(c("始値", "高値", "安値", "終値", "出来高"), names(raw_data))
+  for (col in numeric_cols) {
+    raw_data[[col]] <- as.numeric(raw_data[[col]])
+  }
   
-  # 集約
-  df <- aggregate_data(raw_data, time_value, time_unit)
-  
-  # キャッシュ保存
-  saveRDS(df, cache_file)
-  message("✅ キャッシュ保存: ", basename(cache_file))
+  # --- 並び替え ---
+  raw_data <- raw_data[order(raw_data$DateTime), ]
   
   end_time <- Sys.time()
-  message("完了: ", nrow(df), "行 (", round(difftime(end_time, start_time, units="secs"), 2), "秒)")
-  df
+  message("[INFO] データ読み込み完了: ", round(difftime(end_time, start_time, units = "secs"), 3), " 秒")
+  
+  return(raw_data)
 }
+
 
 # ============================================================
 # 時間足集約

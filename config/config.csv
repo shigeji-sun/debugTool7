@@ -1,0 +1,15 @@
+#
+# ===============================================================
+# Debug Tool App 設定ファイル (config.csv)
+# ===============================================================
+# この設定値は debugApp_configurable.R から読み込まれます。
+# ===============================================================
+
+項目,値,説明
+target_dir,test_dir,デフォルトでスキャンするフォルダ名
+max_depth,5,ディレクトリ探索の最大深度
+enable_lintr,TRUE,lintr::lint() を実行するか
+enable_styler,TRUE,styler::style_file() を実行するか
+enable_safe_source,TRUE,sys.source() を実行するか
+enable_devtools_check,TRUE,devtools::check() を実行するか
+enable_devtools_test,TRUE,devtools::test() を実行するか
