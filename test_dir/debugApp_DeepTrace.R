@@ -4,8 +4,7 @@
 # │
 # ├─ assets/
 # │   └─ tree_style.css         # ← CSSはここに集約(使用ファイル)
-
-# │約
+# │
 # ├─ test_dir/
 # │   ├─ debugApp_DeepTrace.R   # ← 実行対象アプ(使用ファイル)
 # │   ├─ sample1.R
