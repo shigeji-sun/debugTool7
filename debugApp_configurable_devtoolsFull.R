@@ -1,9 +1,66 @@
 #C:/Users/user/Desktop/test7/debugTool7/debugApp_configurable_devtoolsFull.R
-
+# ディレクトリ構造を次のように整理してください：
+#
+#【推奨ディレクトリ構造】
+# debugTool7/
+#   │
+# ├─ debugApp_configurable_devtoolsFull.R    ← ★本体（今回の改修版 Shinyアプリ）
+# │
+# ├─ test_dir/                               ← ★デバッグ対象ファイル格納用
+# │   ├─ sample1.R                           ← lintr / check / test 対象
+# │   ├─ sample2.R
+# │   ├─ example_error.R                     ← 故意に文法ミスを含めてもOK
+# │   └─ （その他 *.R ファイルを自由に配置）
+# │
+# ├─ logs/                                   ← ★動作・解析ログ出力（自動生成可）
+# │   ├─ browser_log_YYYYMMDD.txt
+# │   └─ analysis_log_YYYYMMDD.txt
+# │
+# ├─ config/                                 ← 設定・スイッチ管理用
+# │   └─ debug_targets.csv                   ← デバッグ対象定義（オプション）
+# │
+# ├─ R/                                      ← 関数定義群（オプション）
+# │   ├─ debug_functions.R
+# │   ├─ utils.R
+# │   └─ preprocess_data.R
+# │
+# ├─ www/                                    ← Shiny用CSS・JS
+# │   ├─ custom_tree.css
+# │   └─ tree.css
+# │
+# └─ data_cache/                             ← 一時キャッシュ保存
+# └─ cache_*.rds
+# 【各フォルダの役割】
+# フォルダ名	目的	内容例
+# test_dir/	デバッグ対象のRスクリプトを入れる	sample1.R, sample2.R
+# logs/	自動生成されるブラウザ停止・解析ログ	browser_log_20260107.txt
+# config/	対象指定や実行フラグの保存	debug_targets.csv
+# R/	関数群（独立モジュール）	utils.R など
+# www/	UI カスタム用CSS	tree.css 等
+# data_cache/	中間データ・進捗キャッシュ	cache_20260107_1010.rds
+# 【ファイル間の関係】
+# debugApp_configurable_devtoolsFull.R
+# │
+# ├── uses → test_dir/*.R
+# │        （Styler, lintr, devtools::check/test の対象）
+# │
+# ├── logs/browser_log_*.txt
+# │        （browser() 停止時に自動追記）
+# │
+# ├── config/debug_targets.csv
+# │        （UI上で選択しない場合の対象指定リスト）
+# │
+# └── www/tree.css
+# （UIの視覚カスタマイズ）
+#
+# 【動作フロー】
+#setwd("C:/Users/user/Desktop/test7/debugTool7")
+# setwd("C:/Users/user/Desktop/test7/debugTool7")
+# library(shiny)
+# runApp("test_dir/debugApp_configurable_devtoolsFull.R")
 # ===============================================================
-# DebugApp Configurable - Full DevTools Integration Version
+# DebugTool7 - devtools Full Mode（構文安定版）
 # ===============================================================
-
 library(shiny)
 library(shinyTree)
 library(DT)
@@ -13,9 +70,9 @@ library(devtools)
 library(plyr)
 library(dplyr)
 
-# ===============================================================
-# 設定項目
-# ===============================================================
+# ---------------------------------------------------------------
+# 設定
+# ---------------------------------------------------------------
 enable_lintr <- TRUE
 enable_styler <- TRUE
 enable_safe_source <- TRUE
@@ -23,7 +80,7 @@ enable_devtools_check <- TRUE
 enable_devtools_test <- TRUE
 
 # ===============================================================
-# UI
+# UI定義
 # ===============================================================
 debugUI <- function(id) {
   ns <- NS(id)
@@ -31,8 +88,6 @@ debugUI <- function(id) {
     includeCSS("www/tree.css"),
     tabsetPanel(
       id = ns("tabs"),
-      
-      # ---- ファイル一覧 ----
       tabPanel("ファイル一覧",
                fluidRow(
                  column(12,
@@ -40,8 +95,6 @@ debugUI <- function(id) {
                         DTOutput(ns("file_table"))
                  )
                )),
-      
-      # ---- ディレクトリツリー ----
       tabPanel("ディレクトリツリー",
                fluidRow(
                  column(3,
@@ -53,8 +106,6 @@ debugUI <- function(id) {
                         shinyTree(ns("dir_tree"), checkbox = TRUE, search = TRUE)
                  )
                )),
-      
-      # ---- 進捗状況 ----
       tabPanel("進捗状況",
                fluidRow(
                  column(12,
@@ -65,8 +116,6 @@ debugUI <- function(id) {
                         verbatimTextOutput(ns("log_output"))
                  )
                )),
-      
-      # ---- デバッグ結果 ----
       tabPanel("デバッグ結果",
                fluidRow(
                  column(12,
@@ -79,7 +128,7 @@ debugUI <- function(id) {
 }
 
 # ===============================================================
-# SERVER
+# SERVER定義
 # ===============================================================
 debugServer <- function(id, target_dir) {
   moduleServer(id, function(input, output, session) {
@@ -125,7 +174,7 @@ debugServer <- function(id, target_dir) {
     observeEvent(input$run_debug, {
       rv$results <- NULL
       rv$progress <- 0
-      rv$log <- character()
+      rv$log <- c("=== デバッグ実行開始 ===")
       
       selected_files <- get_selected(input$dir_tree, format = "names")
       if (length(selected_files) == 0) {
@@ -136,72 +185,86 @@ debugServer <- function(id, target_dir) {
       full_paths <- normalizePath(file.path(target_dir, selected_files), mustWork = FALSE)
       rv$log <- c(rv$log, paste0("選択ファイル数: ", length(full_paths)))
       
-      # ---- 各ファイル lintr/styler/safe_source ----
-      results <- lapply(seq_along(full_paths), function(i) {
-        f <- full_paths[i]
+      # ---- Styler / lintr / safe_source / devtools check/test ----
+      results_list <- lapply(full_paths, function(f) {
         res <- list(file = basename(f), lintr = NA, styler = NA, safe_source = NA)
-        if (enable_lintr)
-          tryCatch({
-            lints <- lintr::lint(f)
-            res$lintr <- if (length(lints) == 0) "OK" else paste0("警告 ", length(lints))
-          }, error = function(e) res$lintr <- paste0("エラー: ", e$message))
-        if (enable_styler)
-          tryCatch({
-            styler::style_file(f)
-            res$styler <- "完了"
-          }, error = function(e) res$styler <- paste0("エラー: ", e$message))
-        if (enable_safe_source)
-          tryCatch({
-            sys.source(f, envir = new.env())
-            res$safe_source <- "成功"
-          }, error = function(e) res$safe_source <- paste0("エラー: ", e$message))
         
-        rv$progress <- floor(i / length(full_paths) * 50)
-        rv$log <- c(rv$log, paste0("処理: ", basename(f), " -> ", res$lintr, "/", res$styler, "/", res$safe_source))
+        # ---- lintr ----
+        tryCatch({
+          lints <- lintr::lint(f)
+          if (length(lints) > 0) {
+            lint_msgs <- sapply(lints, function(x) paste0("行", x$line_number, ": ", x$message))
+            rv$log <- c(rv$log, paste0("【Lint警告】", basename(f), "\n", paste(lint_msgs, collapse = "\n")))
+            res$lintr <- paste0("警告 ", length(lints))
+          } else {
+            res$lintr <- "OK"
+          }
+        }, error = function(e) {
+          msg <- conditionMessage(e)
+          rv$log <- c(rv$log, paste0("【Lintエラー】", basename(f), " → ", msg))
+          res$lintr <- paste0("エラー: ", msg)
+        })
+        
+        # ---- styler ----
+        tryCatch({
+          styler::style_file(f)
+          res$styler <- "完了"
+        }, error = function(e) {
+          msg <- conditionMessage(e)
+          line_hint <- regmatches(msg, regexpr(":[0-9]+:", msg))
+          rv$log <- c(rv$log, paste0("【Styler失敗】", basename(f), " 行付近", line_hint, " → ", msg))
+          res$styler <- paste0("エラー: ", msg)
+        })
+        
+        # ---- safe_source ----
+        tryCatch({
+          sys.source(f, envir = new.env())
+          res$safe_source <- "成功"
+        }, error = function(e) {
+          msg <- conditionMessage(e)
+          rv$log <- c(rv$log, paste0("【実行エラー】", basename(f), " → ", msg))
+          res$safe_source <- paste0("エラー: ", msg)
+        })
+        
         res
       })
       
       # ---- devtools check/test ----
-      rv$log <- c(rv$log, "devtools チェック開始...")
-      devtools_results <- list(check = NA, test = NA)
+      rv$log <- c(rv$log, "=== devtools::check/test 実行開始 ===")
       
-      if (enable_devtools_check) {
-        tryCatch({
-          chk <- devtools::check(path = target_dir, quiet = TRUE)
-          # check() の結果 summary 抽出
-          log_lines <- readLines(chk$log_file)
-          warn_count <- sum(grepl("WARNING", log_lines))
-          note_count <- sum(grepl("NOTE", log_lines))
-          err_count <- sum(grepl("ERROR", log_lines))
-          devtools_results$check <- paste0("OK (E:", err_count, " W:", warn_count, " N:", note_count, ")")
-        }, error = function(e) devtools_results$check <- paste0("エラー: ", e$message))
-      }
-      
-      if (enable_devtools_test) {
-        tryCatch({
-          test_res <- devtools::test(path = target_dir)
-          devtools_results$test <- paste0("Tests: ", test_res$n, " 実行, 失敗: ", test_res$n_fail)
-        }, error = function(e) devtools_results$test <- paste0("エラー: ", e$message))
-      }
+      check_msg <- capture.output({
+        tryCatch(devtools::check(target_dir, quiet = TRUE),
+                 error = function(e) e$message)
+      })
+      test_msg <- capture.output({
+        tryCatch(devtools::test(target_dir),
+                 error = function(e) e$message)
+      })
       
       rv$progress <- 100
       rv$log <- c(rv$log, "devtools チェック完了。全タスク終了。")
       
       # ---- 結果結合 ----
-      file_df <- plyr::rbind.fill(lapply(results, as.data.frame))
+      file_df <- suppressWarnings(plyr::rbind.fill(lapply(results_list, as.data.frame)))
       devtools_df <- data.frame(
         file = "devtools_task",
         lintr = NA, styler = NA, safe_source = NA,
-        check = devtools_results$check, test = devtools_results$test,
+        check = ifelse(any(grepl("ERROR", check_msg)), "失敗", "成功"),
+        test = ifelse(any(grepl("FAILED", test_msg)), "失敗", "成功"),
         stringsAsFactors = FALSE
       )
-      for (col in c("lintr", "styler", "safe_source", "check", "test")) {
-        if (!col %in% names(file_df)) file_df[[col]] <- NA
-        if (!col %in% names(devtools_df)) devtools_df[[col]] <- NA
-      }
-      file_df[] <- lapply(file_df, as.character)
-      devtools_df[] <- lapply(devtools_df, as.character)
       rv$results <- suppressWarnings(plyr::rbind.fill(file_df, devtools_df))
+      
+      rv$log <- c(
+        rv$log,
+        "=== devtools::check 出力 ===",
+        paste(check_msg, collapse = "\n"),
+        "",
+        "=== devtools::test 出力 ===",
+        paste(test_msg, collapse = "\n"),
+        "",
+        "全ファイル解析完了"
+      )
     })
     
     # ===============================================================
@@ -226,8 +289,7 @@ debugServer <- function(id, target_dir) {
     
     output$result_table <- renderDT({
       req(rv$results)
-      datatable(rv$results, filter = "top",
-                options = list(pageLength = 10, scrollX = TRUE))
+      datatable(rv$results, filter = "top", options = list(pageLength = 10, scrollX = TRUE))
     })
     
     # ===============================================================
@@ -251,10 +313,10 @@ debugServer <- function(id, target_dir) {
 }
 
 # ===============================================================
-# APP 起動
+# アプリ起動
 # ===============================================================
 ui <- fluidPage(
-  titlePanel("Debug Tool - Full DevTools Integration"),
+  titlePanel("DebugTool7 - devtools Full Mode (構文安定版)"),
   debugUI("debug_module")
 )
 
@@ -263,3 +325,5 @@ server <- function(input, output, session) {
 }
 
 shinyApp(ui, server)
+
+

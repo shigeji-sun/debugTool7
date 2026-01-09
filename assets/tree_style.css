@@ -1,0 +1,45 @@
+#
+/* ===============================================================
+  DebugTool7: カスタムスタイル（非www対応）
+=============================================================== */
+  
+  
+  body {
+    font-family: "Meiryo", sans-serif;
+    background-color: #f9f9f9;
+      margin: 0;
+    padding: 0;
+  }
+
+/* タブ全体のデザイン */
+  .nav-tabs > li > a {
+    color: #2b3e50;
+      font-weight: 600;
+  }
+
+.nav-tabs > li.active > a {
+  background-color: #4CAF50 !important;
+    color: white !important;
+}
+
+/* jsTree 表示用 */
+  .jstree-default .jstree-anchor {
+    font-size: 13px;
+    color: #333;
+  }
+
+.jstree-default .jstree-clicked {
+  background-color: #e0f7fa !important;
+    border-radius: 4px;
+}
+
+/* プログレスバーの装飾 */
+  h5 {
+    color: #333;
+      margin-bottom: 8px;
+  }
+
+/* データテーブル調整 */
+  .dataTables_wrapper {
+    font-size: 12px;
+  }

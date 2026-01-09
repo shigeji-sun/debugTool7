@@ -1,5 +1,5 @@
-#C:/Users/user/Desktop/test7/debugTool7/DebugTool7_StructureSetup_v2.R
-#【スクリプト本体】
+# C:/Users/user/Desktop/test7/debugTool7/DebugTool7_StructureSetup_v2.R
+# 【スクリプト本体】
 # ============================================================
 # DebugTool7_StructureSetup_v2.1.R（UTF-8化対応・最終安定版）
 #
@@ -32,7 +32,7 @@ cat("▼ プロジェクト階層構造（主要ファイル含む）:\n")
 tree_output <- tryCatch(
   {
     raw_output <- system("tree /F /A", intern = TRUE)
-    iconv(raw_output, from = "CP932", to = "UTF-8")  # 完全変換！
+    iconv(raw_output, from = "CP932", to = "UTF-8") # 完全変換！
   },
   error = function(e) {
     "※ Windows以外の環境では tree コマンドは利用できません。"
@@ -124,19 +124,25 @@ sink()
 cat("========== Shiny 起動テスト ==========\n")
 
 shiny_ok <- FALSE
-try({
-  suppressPackageStartupMessages(library(shiny))
-  app_test <- tryCatch({
-    shiny::shinyAppDir(getwd())
-  }, error = function(e) e)
-  
-  if (inherits(app_test, "shiny.appobj")) {
-    shiny_ok <- TRUE
-    cat("✅ Shiny構文チェック: 正常\n")
-  } else {
-    cat("⚠️ Shiny構文チェック中にエラー:\n", app_test$message, "\n")
-  }
-}, silent = TRUE)
+try(
+  {
+    suppressPackageStartupMessages(library(shiny))
+    app_test <- tryCatch(
+      {
+        shiny::shinyAppDir(getwd())
+      },
+      error = function(e) e
+    )
+
+    if (inherits(app_test, "shiny.appobj")) {
+      shiny_ok <- TRUE
+      cat("✅ Shiny構文チェック: 正常\n")
+    } else {
+      cat("⚠️ Shiny構文チェック中にエラー:\n", app_test$message, "\n")
+    }
+  },
+  silent = TRUE
+)
 
 sink(log_name, append = TRUE)
 cat("▼ Shiny 起動試行結果:\n")
@@ -170,8 +176,8 @@ cat("------------------------------------------------------------\n")
 cat("DebugTool7 StructureSetup_v2 完了レポート\n")
 cat("実行日時:", as.character(Sys.time()), "\n")
 cat("解析対象ディレクトリ:", getwd(), "\n")
-cat("ファイル構成:", ifelse(length(missing_files)==0, "正常", "欠損あり"), "\n")
-cat("UTF-8整合:", ifelse(length(utf8_fail)==0, "正常", "エラーあり"), "\n")
+cat("ファイル構成:", ifelse(length(missing_files) == 0, "正常", "欠損あり"), "\n")
+cat("UTF-8整合:", ifelse(length(utf8_fail) == 0, "正常", "エラーあり"), "\n")
 cat("Shiny構文:", ifelse(shiny_ok, "正常", "エラー発生"), "\n\n")
 cat("解析対象階層:\n")
 cat(paste(tree_output, collapse = "\n"), "\n")
@@ -183,9 +189,9 @@ sink()
 # Restarting R session...
 # > source("C:/Users/user/Desktop/test7/debugTool7/DebugTool7_StructureSetup_v2.R")
 # ========== DebugTool7 StructureSetup_v2.1 開始 ==========
-#   作業ディレクトリ: C:/Users/user/Desktop/test7/debugTool7 
-# 実行日時: 2025-12-26 15:01:26.4321 
-# 
+#   作業ディレクトリ: C:/Users/user/Desktop/test7/debugTool7
+# 実行日時: 2025-12-26 15:01:26.4321
+#
 # ▼ プロジェクト階層構造（主要ファイル含む）:
 #   Folder PATH listing for volume Windows
 # Volume serial number is D2DF-9D67
@@ -215,14 +221,14 @@ sink()
 # |   R Markdown 用フローチャートサンプル.Rmd
 # |   StructureSetup_Report.txt
 # |   ディレクトリ構成（完全版）.R
-# |   
+# |
 #   +---inst
 # +---modules
 # |       debug_module.R
 # |       fileInput_module.R
 # |       oscillator_module.R
 # |       plot_module.R
-# |       
+# |
 #   +---R
 # |       load_data.R
 # |       load_data_old.R
@@ -232,7 +238,7 @@ sink()
 # |       stats_old.R
 # |       utils.R
 # |       utils_old.R
-# |       
+# |
 #   \---tests
 # \---test-data
 # 10min.csv
@@ -244,103 +250,103 @@ sink()
 # 5min.csv
 # 60min.csv
 # N225f_2021.xlsx
-# 
-# 
+#
+#
 # ⚠️ 日本語ファイル名を含む可能性のある項目:
 #   - R Markdown 用フローチャートサンプル.Rmd
 # - ディレクトリ構成（完全版）.R
-# 
+#
 # これらはUTF-8での表示で文字化けする場合があります。
-# 
+#
 # ✅ 主要ファイルすべて存在確認 OK
-# 
+#
 # ========== UTF-8 再保存処理 ==========
-#   対象ファイル数: 21 
-# [UTF-8再保存] C:/Users/user/Desktop/test7/debugTool7/app.R 
-# [UTF-8再保存] C:/Users/user/Desktop/test7/debugTool7/copy_and_check.R 
-# [UTF-8再保存] C:/Users/user/Desktop/test7/debugTool7/copy_and_check_run.R 
-# [UTF-8再保存] C:/Users/user/Desktop/test7/debugTool7/DebugTool7_Cleanup.R 
-# [UTF-8再保存] C:/Users/user/Desktop/test7/debugTool7/DebugTool7_FullRecord.R 
-# [UTF-8再保存] C:/Users/user/Desktop/test7/debugTool7/DebugTool7_StructureCheck.R 
-# [UTF-8再保存] C:/Users/user/Desktop/test7/debugTool7/DebugTool7_StructureSetup_v2.R 
-# [UTF-8再保存] C:/Users/user/Desktop/test7/debugTool7/debugTool7_VersionPolicy.R 
-# [UTF-8再保存] C:/Users/user/Desktop/test7/debugTool7/modules/debug_module.R 
-# [UTF-8再保存] C:/Users/user/Desktop/test7/debugTool7/modules/fileInput_module.R 
-# [UTF-8再保存] C:/Users/user/Desktop/test7/debugTool7/modules/oscillator_module.R 
-# [UTF-8再保存] C:/Users/user/Desktop/test7/debugTool7/modules/plot_module.R 
-# [UTF-8再保存] C:/Users/user/Desktop/test7/debugTool7/R/load_data.R 
-# [UTF-8再保存] C:/Users/user/Desktop/test7/debugTool7/R/load_data_old.R 
-# [UTF-8再保存] C:/Users/user/Desktop/test7/debugTool7/R/plotting.R 
-# [UTF-8再保存] C:/Users/user/Desktop/test7/debugTool7/R/plotting_old.R 
-# [UTF-8再保存] C:/Users/user/Desktop/test7/debugTool7/R/stats.R 
-# [UTF-8再保存] C:/Users/user/Desktop/test7/debugTool7/R/stats_old.R 
-# [UTF-8再保存] C:/Users/user/Desktop/test7/debugTool7/R/utils.R 
-# [UTF-8再保存] C:/Users/user/Desktop/test7/debugTool7/R/utils_old.R 
-# [UTF-8再保存] C:/Users/user/Desktop/test7/debugTool7/ディレクトリ構成（完全版）.R 
+#   対象ファイル数: 21
+# [UTF-8再保存] C:/Users/user/Desktop/test7/debugTool7/app.R
+# [UTF-8再保存] C:/Users/user/Desktop/test7/debugTool7/copy_and_check.R
+# [UTF-8再保存] C:/Users/user/Desktop/test7/debugTool7/copy_and_check_run.R
+# [UTF-8再保存] C:/Users/user/Desktop/test7/debugTool7/DebugTool7_Cleanup.R
+# [UTF-8再保存] C:/Users/user/Desktop/test7/debugTool7/DebugTool7_FullRecord.R
+# [UTF-8再保存] C:/Users/user/Desktop/test7/debugTool7/DebugTool7_StructureCheck.R
+# [UTF-8再保存] C:/Users/user/Desktop/test7/debugTool7/DebugTool7_StructureSetup_v2.R
+# [UTF-8再保存] C:/Users/user/Desktop/test7/debugTool7/debugTool7_VersionPolicy.R
+# [UTF-8再保存] C:/Users/user/Desktop/test7/debugTool7/modules/debug_module.R
+# [UTF-8再保存] C:/Users/user/Desktop/test7/debugTool7/modules/fileInput_module.R
+# [UTF-8再保存] C:/Users/user/Desktop/test7/debugTool7/modules/oscillator_module.R
+# [UTF-8再保存] C:/Users/user/Desktop/test7/debugTool7/modules/plot_module.R
+# [UTF-8再保存] C:/Users/user/Desktop/test7/debugTool7/R/load_data.R
+# [UTF-8再保存] C:/Users/user/Desktop/test7/debugTool7/R/load_data_old.R
+# [UTF-8再保存] C:/Users/user/Desktop/test7/debugTool7/R/plotting.R
+# [UTF-8再保存] C:/Users/user/Desktop/test7/debugTool7/R/plotting_old.R
+# [UTF-8再保存] C:/Users/user/Desktop/test7/debugTool7/R/stats.R
+# [UTF-8再保存] C:/Users/user/Desktop/test7/debugTool7/R/stats_old.R
+# [UTF-8再保存] C:/Users/user/Desktop/test7/debugTool7/R/utils.R
+# [UTF-8再保存] C:/Users/user/Desktop/test7/debugTool7/R/utils_old.R
+# [UTF-8再保存] C:/Users/user/Desktop/test7/debugTool7/ディレクトリ構成（完全版）.R
 # ========== UTF-8 再保存完了 ==========
-#   
+#
 #   ========== Shiny 起動テスト ==========
-#   
+#
 #   次のパッケージを付け加えます: ‘dplyr’
-# 
+#
 # 以下のオブジェクトは ‘package:stats’ からマスクされています:
-#   
+#
 #   filter, lag
-# 
+#
 # 以下のオブジェクトは ‘package:base’ からマスクされています:
-#   
+#
 #   intersect, setdiff, setequal, union
-# 
-# 
+#
+#
 # 次のパッケージを付け加えます: ‘lubridate’
-# 
+#
 # 以下のオブジェクトは ‘package:base’ からマスクされています:
-#   
+#
 #   date, intersect, setdiff, union
-# 
+#
 # 要求されたパッケージ ggplot2 をロード中です
-# 
+#
 # 次のパッケージを付け加えます: ‘plotly’
-# 
+#
 # 以下のオブジェクトは ‘package:ggplot2’ からマスクされています:
-#   
+#
 #   last_plot
-# 
+#
 # 以下のオブジェクトは ‘package:stats’ からマスクされています:
-#   
+#
 #   filter
-# 
+#
 # 以下のオブジェクトは ‘package:graphics’ からマスクされています:
-#   
+#
 #   layout
 # ✅ Shiny構文チェック: 正常
-# 
+#
 # ============================================================
 #   【DebugTool7 StructureSetup_v2.1 実行結果サマリー】
-# 
-# ✅ ファイル構成: 問題なし 
-# ✅ 文字コード: すべてUTF-8で整合 
-# ✅ Shiny起動チェック: 正常 
-# 
+#
+# ✅ ファイル構成: 問題なし
+# ✅ 文字コード: すべてUTF-8で整合
+# ✅ Shiny起動チェック: 正常
+#
 # 解析対象ディレクトリ:
-#   C:/Users/user/Desktop/test7/debugTool7 
-# 
+#   C:/Users/user/Desktop/test7/debugTool7
+#
 # ログファイル:
-#   StructureSetup_Report.txt 
+#   StructureSetup_Report.txt
 # ============================================================
 #   【完了】StructureSetup_v2.1 実行が正常に終了しました。
 # ============================================================
-#   
+#
 #   警告メッセージ:
-#   1: パッケージ ‘shiny’ はバージョン 4.5.2 の R の下で造られました 
-# 2: パッケージ ‘dplyr’ はバージョン 4.5.2 の R の下で造られました 
-# 3: パッケージ ‘lubridate’ はバージョン 4.5.2 の R の下で造られました 
-# 4: パッケージ ‘plotly’ はバージョン 4.5.2 の R の下で造られました 
-# 5: パッケージ ‘ggplot2’ はバージョン 4.5.2 の R の下で造られました 
-# 
+#   1: パッケージ ‘shiny’ はバージョン 4.5.2 の R の下で造られました
+# 2: パッケージ ‘dplyr’ はバージョン 4.5.2 の R の下で造られました
+# 3: パッケージ ‘lubridate’ はバージョン 4.5.2 の R の下で造られました
+# 4: パッケージ ‘plotly’ はバージョン 4.5.2 の R の下で造られました
+# 5: パッケージ ‘ggplot2’ はバージョン 4.5.2 の R の下で造られました
+#
 # 完璧な実行結果です。
 # この出力は DebugTool7_StructureSetup_v2.2（UTF-8完全対応・日本語ファイル名検出統合版） の挙動がすべて正常であることを示しています。
-# 
+#
 # 【Ⅰ. 技術的評価】
 # 検証項目	結果	判定
 # 階層構造出力（tree /F /A）	Folder PATH listing for volume Windows と日本語ファイル名を含め完全整形	成功
@@ -349,9 +355,9 @@ sink()
 # Shiny構文チェック	✅ Shiny構文チェック: 正常	成功
 # 実行サマリー	ファイル構成・文字コード・Shiny起動の三項目すべて ✅	完全成功
 # 【Ⅱ. 現在の状態】
-# 
+#
 # あなたの環境は次の状態にあります：
-# 
+#
 # 項目	内容
 # R環境	4.5.1 (ucrt) — UTF-8ロケールで実行
 # 作業ディレクトリ	C:/Users/user/Desktop/test7/debugTool7
@@ -364,52 +370,52 @@ sink()
 # ⚠️ 日本語ファイル名を含む可能性のある項目:
 #   - R Markdown 用フローチャートサンプル.Rmd
 # - ディレクトリ構成（完全版）.R
-# 
-# 
+#
+#
 # → この2ファイルは「Shift-JIS互換の日本語名」です。
 # 内容はUTF-8で問題なく読めていますが、他環境（Linux, macOS）でGit共有する場合に文字化けのリスクがあるため、
 # 将来的に英数字ファイル名に変更するのが望ましいです。
-# 
+#
 # 例：
-# 
+#
 # RMarkdown_Flowchart_Sample.Rmd
 # Directory_Structure_Full.R
-# 
+#
 # 【Ⅳ. 今後の推奨ステップ】
 # 優先度	タスク	実行方法
 # 高	現行スクリプトを正式保存	DebugTool7_StructureSetup_v2.2.R として保存
 # 中	FullRecord統合	CleanupログとStructureSetupログを一括整理する「DebugTool7_FullRecord.R」を追加（生成可）
 # 低	ファイル名国際化	上記2件の日本語ファイルをリネーム（オプション）
 # 【Ⅴ. 保存パス】
-# 
+#
 # 正式採用名と保存先は以下を推奨します：
-# 
+#
 # 【正式採用命名】
 # DebugTool7_StructureSetup_v2.2.R
-# 
+#
 # 【保存パス】
 # C:/Users/user/Desktop/test7/debugTool7/DebugTool7_StructureSetup_v2.2.R
-# 
+#
 # 【Ⅵ. 結論】
-# 
+#
 # あなたの DebugTool7 開発環境は現在：
-# 
+#
 # 完全健全状態（Fully Verified / UTF-8 Consistent / Shiny Ready）
-# 
+#
 # です。
-# 
+#
 # 次のステップとして、
 # Cleanupログ＋StructureSetupログ＋UTF-8再保存結果＋Shiny検証結果を
 # すべて一括記録して履歴化する
 # 「DebugTool7_FullRecord.R（正式監査用）」
 # を生成することができます。
-# 
+#
 # これは各実行時に以下を自動記録します：
-# 
+#
 # Cleanup時刻・バックアップZIP名
-# 
+#
 # StructureSetup時刻・UTF-8整合結果
-# 
+#
 # Shiny構文結果
-# 
+#
 # 日本語ファイル名警告

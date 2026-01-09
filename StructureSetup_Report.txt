@@ -999,3 +999,302 @@ C:.
 今後の推奨手順: DebugTool7_FullRecord.R に記録を追記
 ------------------------------------------------------------
 
+
+============================================================
+DebugTool7 StructureSetup_v2.1 実行ログ
+実行日時: 2026-01-07 10:42:09.35768 
+作業ディレクトリ: C:/Users/user/Desktop/test7/debugTool7 
+
+▼ 階層構造:
+フォルダー パスの一覧:  ボリューム Windows
+ボリューム シリアル番号は D2DF-9D67 です
+C:.
+|   .gitignore
+|   .Rhistory
+|   app_old.R
+|   Cleanup_Report.txt
+|   copy_and_check.R
+|   copy_and_check_run.R
+|   debug7.Rproj
+|   debugApp_configurable.R
+|   debugApp_configurable_devtoolsFull.R
+|   debugModuleShinyApp_final.R
+|   debugModuleShinyApp_fixed.R
+|   debugModuleShinyApp_safe.R
+|   debugModuleShinyApp_verified.R
+|   debugModuleShinyApp_withDevtools.R
+|   DebugTool7_Cleanup.-old R
+|   DebugTool7_Cleanup.R
+|   DebugTool7_ConfigurationMap.R
+|   DebugTool7_DirectorySnapshot.R
+|   DebugTool7_FullRecord.R
+|   DebugTool7_FullRecord_Lite.R
+|   DebugTool7_RunLog.txt
+|   DebugTool7_RunReport.txt
+|   DebugTool7_ShinyCacheViewer.R
+|   DebugTool7_StructureCheck.R
+|   DebugTool7_StructureCompare.R
+|   DebugTool7_StructureReport.txt
+|   DebugTool7_StructureSetup_v2.R
+|   DebugTool7_StructureViewer.R
+|   debugTool7_VersionPolicy.R
+|   debug_results_snapshot.csv
+|   launch_treeviewer.R
+|   R Markdown 用フローチャートサンプル.Rmd
+|   StructureCompare_Report_20251228_125801.txt
+|   StructureCompare_Report_20251229_150308.txt
+|   StructureCompare_Report_20251229_152210.txt
+|   StructureSetup_Report.txt
+|   test_sample.R
+|   ディレクトリ構成（完全版）.R
+|   
++---config
+|       config.csv
+|       debug_targets.csv
+|       
++---data_cache
+|       cache_20251231_110217.rds
+|       
++---inst
+|   |   launch_debugtool7.R
+|   |   
+|   +---shiny
+|   |       app.R
+|   |       server.R
+|   |       ui.R
+|   |       
+|   \---shiny_tree_app
+|           app_treeviewer.R
+|           server_shiny_tree.R
+|           ui_shiny_tree.R
+|           ui_shiny_tree_dashboard.R
+|           ui_shiny_tree_tabview.R
+|           
++---logs
+|       source_trace.log
+|       startup.log
+|       startup_trace.log
+|       
++---modules
+|       cache_module.R
+|       debug_module.R
+|       fileInput_module.R
+|       oscillator_module.R
+|       plot_module.R
+|       
++---R
+|       debug_functions.R
+|       debug_source_trace.R
+|       load_data.R
+|       load_data_old.R
+|       plotting.R
+|       plotting_old.R
+|       plot_candlestick.R
+|       preprocess_data.R
+|       stats.R
+|       stats_old.R
+|       utils.R
+|       utils_old.R
+|       
++---tests
+|   \---test-data
+|           10min.csv
+|           15min.csv
+|           1min.csv
+|           20min.csv
+|           30min.csv
+|           3min.csv
+|           5min.csv
+|           60min.csv
+|           N225f_2021.xlsx
+|           
++---test_dir
+|       app_old.R
+|       copy_and_check.R
+|       copy_and_check_run.R
+|       debugApp_configurable.R
+|       debugApp_configurable_devtoolsFull.R
+|       debugModuleShinyApp_final.R
+|       debugModuleShinyApp_fixed.R
+|       debugModuleShinyApp_safe.R
+|       debugModuleShinyApp_verified.R
+|       debugModuleShinyApp_withDevtools.R
+|       DebugTool7_Cleanup.R
+|       DebugTool7_ConfigurationMap.R
+|       DebugTool7_DirectorySnapshot.R
+|       DebugTool7_FullRecord.R
+|       DebugTool7_FullRecord_Lite.R
+|       DebugTool7_ShinyCacheViewer.R
+|       DebugTool7_StructureCheck.R
+|       DebugTool7_StructureCompare.R
+|       DebugTool7_StructureSetup_v2.R
+|       DebugTool7_StructureViewer.R
+|       debugTool7_VersionPolicy.R
+|       launch_treeviewer.R
+|       sample1.R
+|       sample2.R
+|       test_sample.R
+|       ディレクトリ構成（完全版）.R
+|       
+\---www
+        custom_tree.css
+        tree.css
+         
+
+▼ ファイル存在チェック結果:
+以下のファイルが存在しません:
+ app.R 
+
+▼ UTF-8 再保存処理ログ:
+全ファイルのUTF-8再保存が成功しました。
+
+▼ Shiny 起動試行結果:
+Shiny構文チェックでエラーが発生しました。
+詳細は上記ログを確認してください。
+
+------------------------------------------------------------
+DebugTool7 StructureSetup_v2 完了レポート
+実行日時: 2026-01-07 10:42:11.247438 
+解析対象ディレクトリ: C:/Users/user/Desktop/test7/debugTool7 
+ファイル構成: 欠損あり 
+UTF-8整合: 正常 
+Shiny構文: エラー発生 
+
+解析対象階層:
+フォルダー パスの一覧:  ボリューム Windows
+ボリューム シリアル番号は D2DF-9D67 です
+C:.
+|   .gitignore
+|   .Rhistory
+|   app_old.R
+|   Cleanup_Report.txt
+|   copy_and_check.R
+|   copy_and_check_run.R
+|   debug7.Rproj
+|   debugApp_configurable.R
+|   debugApp_configurable_devtoolsFull.R
+|   debugModuleShinyApp_final.R
+|   debugModuleShinyApp_fixed.R
+|   debugModuleShinyApp_safe.R
+|   debugModuleShinyApp_verified.R
+|   debugModuleShinyApp_withDevtools.R
+|   DebugTool7_Cleanup.-old R
+|   DebugTool7_Cleanup.R
+|   DebugTool7_ConfigurationMap.R
+|   DebugTool7_DirectorySnapshot.R
+|   DebugTool7_FullRecord.R
+|   DebugTool7_FullRecord_Lite.R
+|   DebugTool7_RunLog.txt
+|   DebugTool7_RunReport.txt
+|   DebugTool7_ShinyCacheViewer.R
+|   DebugTool7_StructureCheck.R
+|   DebugTool7_StructureCompare.R
+|   DebugTool7_StructureReport.txt
+|   DebugTool7_StructureSetup_v2.R
+|   DebugTool7_StructureViewer.R
+|   debugTool7_VersionPolicy.R
+|   debug_results_snapshot.csv
+|   launch_treeviewer.R
+|   R Markdown 用フローチャートサンプル.Rmd
+|   StructureCompare_Report_20251228_125801.txt
+|   StructureCompare_Report_20251229_150308.txt
+|   StructureCompare_Report_20251229_152210.txt
+|   StructureSetup_Report.txt
+|   test_sample.R
+|   ディレクトリ構成（完全版）.R
+|   
++---config
+|       config.csv
+|       debug_targets.csv
+|       
++---data_cache
+|       cache_20251231_110217.rds
+|       
++---inst
+|   |   launch_debugtool7.R
+|   |   
+|   +---shiny
+|   |       app.R
+|   |       server.R
+|   |       ui.R
+|   |       
+|   \---shiny_tree_app
+|           app_treeviewer.R
+|           server_shiny_tree.R
+|           ui_shiny_tree.R
+|           ui_shiny_tree_dashboard.R
+|           ui_shiny_tree_tabview.R
+|           
++---logs
+|       source_trace.log
+|       startup.log
+|       startup_trace.log
+|       
++---modules
+|       cache_module.R
+|       debug_module.R
+|       fileInput_module.R
+|       oscillator_module.R
+|       plot_module.R
+|       
++---R
+|       debug_functions.R
+|       debug_source_trace.R
+|       load_data.R
+|       load_data_old.R
+|       plotting.R
+|       plotting_old.R
+|       plot_candlestick.R
+|       preprocess_data.R
+|       stats.R
+|       stats_old.R
+|       utils.R
+|       utils_old.R
+|       
++---tests
+|   \---test-data
+|           10min.csv
+|           15min.csv
+|           1min.csv
+|           20min.csv
+|           30min.csv
+|           3min.csv
+|           5min.csv
+|           60min.csv
+|           N225f_2021.xlsx
+|           
++---test_dir
+|       app_old.R
+|       copy_and_check.R
+|       copy_and_check_run.R
+|       debugApp_configurable.R
+|       debugApp_configurable_devtoolsFull.R
+|       debugModuleShinyApp_final.R
+|       debugModuleShinyApp_fixed.R
+|       debugModuleShinyApp_safe.R
+|       debugModuleShinyApp_verified.R
+|       debugModuleShinyApp_withDevtools.R
+|       DebugTool7_Cleanup.R
+|       DebugTool7_ConfigurationMap.R
+|       DebugTool7_DirectorySnapshot.R
+|       DebugTool7_FullRecord.R
+|       DebugTool7_FullRecord_Lite.R
+|       DebugTool7_ShinyCacheViewer.R
+|       DebugTool7_StructureCheck.R
+|       DebugTool7_StructureCompare.R
+|       DebugTool7_StructureSetup_v2.R
+|       DebugTool7_StructureViewer.R
+|       debugTool7_VersionPolicy.R
+|       launch_treeviewer.R
+|       sample1.R
+|       sample2.R
+|       test_sample.R
+|       ディレクトリ構成（完全版）.R
+|       
+\---www
+        custom_tree.css
+        tree.css
+         
+今後の推奨手順: DebugTool7_FullRecord.R に記録を追記
+------------------------------------------------------------
+
