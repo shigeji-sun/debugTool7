@@ -1,5 +1,18 @@
-#tree_style.css というファイルを新規作成します。
+#tree_style.css というファイルをassets直下に新規作成します。
 #C:/Users/user/Desktop/test7/debugTool7/assets/tree_style.css
+debugTool7/
+│
+├─ assets/
+│   └─ tree_style.css        ← 新CSS格納場所（必須）
+│
+└─ test_dir/
+    ├─ debugApp_DeepTrace.R  ← このファイル
+    ├─ sample1.R
+    ├─ sample2.R
+    └─ ...
+
+
+
 /* ===============================================================
   DebugTool7: カスタムスタイル（非www対応）
 =============================================================== */
