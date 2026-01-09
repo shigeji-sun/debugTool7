@@ -16,7 +16,16 @@ debugTool7/
 /* ===============================================================
   DebugTool7: カスタムスタイル（非www対応）
 =============================================================== */
-  
+debugTool7/
+│
+├─ assets/
+│   └─ tree_style.css        ← 新CSS格納場所（必須）
+│
+└─ test_dir/
+    ├─ debugApp_DeepTrace.R  ← このファイル
+    ├─ sample1.R
+    ├─ sample2.R
+    └─ ...  
   
   body {
     font-family: "Meiryo", sans-serif;
