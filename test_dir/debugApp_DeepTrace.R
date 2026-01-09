@@ -3,11 +3,11 @@
 # debugTool7/
 # │
 # ├─ assets/
-# │   └─ tree_style.css         # ← CSSはここに集(利用ファイル)
+# │   └─ tree_style.css         # ← CSSはここに集約(使用ファイル)
 
-# │
+# │約
 # ├─ test_dir/
-# │   ├─ debugApp_DeepTrace.R   # ← 実行対象アプ(利用ファイル)
+# │   ├─ debugApp_DeepTrace.R   # ← 実行対象アプ(使用ファイル)
 # │   ├─ sample1.R
 # │   ├─ sample2.R
 # │   └─ ...
@@ -44,7 +44,7 @@
 # 進捗率、ログ、lintr／styler／devtools 結果を統合的に表示
 
 
-
+# debugApp_DeepTrace.R（構文安定版）
 # ================================================================
 # DebugTool7 - DeepTrace (構文安定・非www対応版)
 # ================================================================
