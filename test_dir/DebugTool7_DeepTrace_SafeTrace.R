@@ -1,4 +1,8 @@
 #C:/Users/user/Desktop/test7/debugTool7/test_dir/DebugTool7_DeepTrace_SafeTrace.R
+# 実行方法
+setwd("C:/Users/user/Desktop/test7/debugTool7")
+library(shiny)
+runApp("test_dir/DebugTool7_DeepTrace_SafeTrace.R")
 
 # ===============================================================
 # test_dir/DebugTool7_DeepTrace_SafeTrace.R
