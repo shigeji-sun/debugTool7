@@ -5,7 +5,8 @@
 # 実行方法：
 # source("check_all_Rscripts.R", echo = TRUE)
 # ===============================================================
-
+# （旧）check_all_Rscripts.R → 統合済のため削除可能
+# debugModuleShinyApp_fixed.R   ← Shiny統合済み版に変更
 # ======== 初期設定 ========
 library(lintr)
 library(styler)

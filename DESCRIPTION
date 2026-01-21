@@ -1,0 +1,11 @@
+Package: debugTool7
+Title: DebugTool7 Shiny Integration
+Version: 0.1.0
+Description: Internal package for integrated testing and linting within Shiny.
+Authors@R: person('Shigeki', 'Yamashiro', email='user@example.com', role=c('aut', 'cre'))
+License: MIT
+Encoding: UTF-8
+LazyData: true
+Suggests: 
+    testthat (>= 3.0.0)
+Config/testthat/edition: 3

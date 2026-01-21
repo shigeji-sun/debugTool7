@@ -1,0 +1,1 @@
+test_that("環境確認", { expect_true(TRUE) })

@@ -1,18 +1,26 @@
-#C:/Users/user/Desktop/test7/debugTool7/R/debug_functions.R
-# デバッグログ関数
-log_debug <- function(message) {
-  # logs ディレクトリがなければ作成
-  if (!dir.exists("logs")) dir.create("logs", recursive = TRUE)
-  
-  log_file <- file.path("logs", "debug.log")
-  cat(Sys.time(), "-", message, "\n", file = log_file, append = TRUE)
-}
+# ===============================================================
+# R/debug_functions.R : DebugTool7 ログ出力用ユーティリティ
+# ===============================================================
 
-# 列名チェック関数
-check_columns <- function(df, required_cols) {
-  missing <- setdiff(required_cols, names(df))
-  if (length(missing) > 0) {
-    log_debug(paste("欠損列:", paste(missing, collapse = ",")))
-    stop(paste("必要な列が不足しています:", paste(missing, collapse = ",")))
+add_log <- function(task, status, message) {
+  log_dir <- "logs"
+  if (!dir.exists(log_dir)) dir.create(log_dir, showWarnings = FALSE)
+  log_file <- file.path(log_dir, paste0("debug_log_", format(Sys.Date(), "%Y%m%d"), ".txt"))
+  timestamp <- format(Sys.time(), "%H:%M:%S")
+  log_entry <- data.frame(
+    時刻 = timestamp,
+    タスク = task,
+    ステータス = status,
+    メッセージ = message,
+    stringsAsFactors = FALSE
+  )
+  if (!file.exists(log_file)) {
+    write.table(log_entry, file = log_file, sep = "	", quote = FALSE, row.names = FALSE)
+  } else {
+    write.table(log_entry,
+      file = log_file, sep = "	", quote = FALSE, row.names = FALSE,
+      col.names = FALSE, append = TRUE
+    )
   }
+  cat(sprintf("[LOG] %s | %s | %s | %s\n", timestamp, task, status, message))
 }
