@@ -6,7 +6,18 @@
 # setwd("C:/Users/user/Desktop/test7/debugTool7")
 # library(shiny)
 # runApp("DebugTool7_Final_HTML.R")
+# 改善方針：出力を「スクロール付きHTMLフレーム」で表示する
 
+# 対象タブ:
+
+# Test結果
+# Check結果
+# Style結果
+# デバッグログ
+
+# これらの出力は通常の verbatimTextOutput() よりも長くなるため、
+# htmlOutput() + renderUI() でHTMLタグに埋め込み、
+# <pre> 形式で自動スクロールできるようにします。
 
 ################################################################
 # DebugTool7_Final_HTML.R
