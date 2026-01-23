@@ -97,15 +97,15 @@ run_lint <- function(input) {
   add_log("Lint", "INFO", "開始: lintr::lint_dir('R')")
   tryCatch({
     # Compose linters based on UI options (input may be NULL when called programmatically)
-    # Default: lintr::with_defaults()
-    linters_set <- tryCatch(lintr::with_defaults(), error = function(e) lintr::with_defaults())
+    # Default: lintr::linters_with_defaults()
+    linters_set <- tryCatch(lintr::linters_with_defaults(), error = function(e) lintr::linters_with_defaults())
     # If UI provided custom selection (safe guard)
     if (!is.null(input) && !is.null(input$lint_mode)) {
       mode <- input$lint_mode
       if (mode == "strict") {
-        linters_set <- lintr::with_defaults(line_length_linter = lintr::line_length_linter(80))
+        linters_set <- lintr::linters_with_defaults(line_length_linter = lintr::line_length_linter(80))
       } else if (mode == "relaxed") {
-        linters_set <- lintr::with_defaults(line_length_linter = lintr::line_length_linter(140))
+        linters_set <- lintr::linters_with_defaults(line_length_linter = lintr::line_length_linter(140))
       } else if (mode == "custom" && !is.null(input$custom_linters)) {
         selected <- input$custom_linters
         maxlen <- ifelse(!is.null(input$custom_max_length), as.integer(input$custom_max_length), 120)
@@ -113,7 +113,7 @@ run_lint <- function(input) {
         if ("line_length" %in% selected) custom_list$line_length_linter <- lintr::line_length_linter(maxlen)
         if ("assignment" %in% selected) custom_list$assignment_linter <- lintr::assignment_linter()
         if ("object_name" %in% selected) custom_list$object_name_linter <- lintr::object_name_linter()
-        linters_set <- utils::modifyList(lintr::with_defaults(), custom_list)
+        linters_set <- utils::modifyList(lintr::linters_with_defaults(), custom_list)
       }
     }
     
@@ -523,12 +523,16 @@ server <- function(input, output, session) {
   
   # Initial log
   add_log("System", "INFO", "DebugTool7 起動")
-  updateStatus("lint", "idle", "")
-  updateStatus("test", "idle", "")
-  updateStatus("check", "idle", "")
-  updateStatus("style", "idle", "")
-  updateStatus("auto", "idle", "")
-}
+  
+  # --- 修正版：反応環境の中で初期化 ---
+  observe({
+    updateStatus("lint", "idle", "")
+    updateStatus("test", "idle", "")
+    updateStatus("check", "idle", "")
+    updateStatus("style", "idle", "")
+    updateStatus("auto", "idle", "")
+  })
+}  # ← これが server 関数を閉じる重要な括弧です！  
 
 # Run app
 shinyApp(ui = ui, server = server)
