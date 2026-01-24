@@ -1,9 +1,18 @@
 # C:/Users/user/Desktop/test7/debugTool7/R/debug_source_trace.R
 # コンソールで実行：source("C:/Users/user/Desktop/test7/debugTool7/R/debug_source_trace.R")
+# ==========================================================
+# トレースログ初期化（DebugTool7診断用・暫定対応）
+# ==========================================================
+if (!exists("trace_log", envir = .GlobalEnv)) {
+  trace_log <- data.frame(
+    time = character(0),
+    module = character(0),
+    message = character(0),
+    stringsAsFactors = FALSE
+  )
+}
 
-# ===============================================================
-# debug_source_trace.R : source() 呼び出し経路の完全トレース
-# ===============================================================
+
 
 trace_log <- "C:/Users/user/Desktop/test7/debugTool7/logs/source_trace.log"
 cat("\n==== DebugTool7 source() トレース開始 ====\n", file = trace_log, append = TRUE)
