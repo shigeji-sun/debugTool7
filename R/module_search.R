@@ -5,14 +5,24 @@
 # 
 # RStudio上でそのまま実行・確認できる形に整えています。
 # すべてUTF-8対応済みです。
+
+# 下記をそのまま R/module_search.R に上書きしてください。
+# Shiny 1.12.1 / R 4.5.1 に完全対応した最新版です。
+# （dataTableOutput() → DT::DTOutput() に置き換え済み）
+
 # 【実行手順】
 # setwd("C:/Users/user/Desktop/test7/debugTool7")
 # source("R/module_search.R")
+
 # ==============================================================
-# DebugTool7 Logic v3 : module_search.R
+# DebugTool7 Logic v3 : module_search.R (DT対応版)
 # 機能 : Gitリポジトリ内の全文検索モジュール
 # 対応 : 関数名 / コメント / 文字列 / ファイル名
 # ==============================================================
+
+# --- 必要パッケージ ---
+library(shiny)
+library(DT)
 
 # --- コア検索関数 ---
 search_git_keyword <- function(keyword,
@@ -63,7 +73,7 @@ searchModuleUI <- function(id) {
       column(12,
              actionButton(ns("run_search"), "検索実行", class = "btn-primary"),
              br(), br(),
-             dataTableOutput(ns("search_result"))
+             DT::DTOutput(ns("search_result"))
       )
     )
   )
@@ -78,14 +88,13 @@ searchModuleServer <- function(id, repo_path = getwd()) {
       req(input$keyword)
       withProgress(message = "検索中...", {
         df <- search_git_keyword(input$keyword, repo_path, input$pattern)
-        output$search_result <- renderDataTable({
+        output$search_result <- DT::renderDT({
           if (nrow(df) == 0) {
-            data.frame(メッセージ = "該当データが見つかりませんでした。")
+            datatable(data.frame(メッセージ = "該当データが見つかりませんでした。"))
           } else {
-            df
+            datatable(df, options = list(pageLength = 15, autoWidth = TRUE))
           }
-        },
-        options = list(pageLength = 15, autoWidth = TRUE))
+        })
       })
     })
   })
@@ -96,8 +105,6 @@ searchModuleServer <- function(id, repo_path = getwd()) {
 # RStudio上で source("R/module_search.R") すれば即起動
 # ==============================================================
 if (interactive()) {
-  library(shiny)
-  
   app_ui <- fluidPage(
     titlePanel("DebugTool7 Git全文検索ツール"),
     tabsetPanel(
@@ -109,7 +116,5 @@ if (interactive()) {
     searchModuleServer("gitsearch", repo_path = getwd())
   }
   
-  # ← 不要なアンダースコアは削除、ここが正式な起動行
   shinyApp(ui = app_ui, server = app_server)
 }
-
