@@ -1,7 +1,13 @@
-
-
-
-
+#C:/Users/user/Desktop/test7/debugTool7/R/module_search.R
+# Shinyアプリへ直接統合可能な「Git全文検索モジュール（module_search.R）」完全版を提示します。
+# このモジュールは、先ほどの search_git_keyword() 関数を内部利用し、
+# Shinyタブ上でキーワード検索 → 検索結果（ファイル・行番号・該当行）を即時表示する仕組みです。
+# 
+# RStudio上でそのまま実行・確認できる形に整えています。
+# すべてUTF-8対応済みです。
+# 【実行手順】
+# setwd("C:/Users/user/Desktop/test7/debugTool7")
+# source("R/module_search.R")
 # ==============================================================
 # DebugTool7 Logic v3 : module_search.R
 # 機能 : Gitリポジトリ内の全文検索モジュール
@@ -16,8 +22,12 @@ search_git_keyword <- function(keyword,
     return(data.frame(file = character(0), line = integer(0), text = character(0)))
   }
   
+  old_wd <- getwd()
+  on.exit(setwd(old_wd))
   setwd(repo_path)
+  
   git_cmd <- sprintf('git grep -n --heading "%s" -- "%s"', keyword, file_pattern)
+  
   result <- tryCatch(
     system(git_cmd, intern = TRUE),
     warning = function(w) return(character(0)),
@@ -28,9 +38,9 @@ search_git_keyword <- function(keyword,
     return(data.frame(file = character(0), line = integer(0), text = character(0)))
   }
   
-  df <- data.frame(raw = result)
+  df <- data.frame(raw = result, stringsAsFactors = FALSE)
   df$file <- sub(":.*", "", df$raw)
-  df$line <- as.integer(sub(".*:(\\d+):.*", "\\1", df$raw))
+  df$line <- suppressWarnings(as.integer(sub(".*:(\\d+):.*", "\\1", df$raw)))
   df$text <- sub(".*:\\d+:(.*)", "\\1", df$raw)
   df <- df[, c("file", "line", "text")]
   df
@@ -80,3 +90,26 @@ searchModuleServer <- function(id, repo_path = getwd()) {
     })
   })
 }
+
+# ==============================================================
+# 単独起動用ブロック（開発確認専用）
+# RStudio上で source("R/module_search.R") すれば即起動
+# ==============================================================
+if (interactive()) {
+  library(shiny)
+  
+  app_ui <- fluidPage(
+    titlePanel("DebugTool7 Git全文検索ツール"),
+    tabsetPanel(
+      tabPanel("Git検索", searchModuleUI("gitsearch"))
+    )
+  )
+  
+  app_server <- function(input, output, session) {
+    searchModuleServer("gitsearch", repo_path = getwd())
+  }
+  
+  # ← 不要なアンダースコアは削除、ここが正式な起動行
+  shinyApp(ui = app_ui, server = app_server)
+}
+
