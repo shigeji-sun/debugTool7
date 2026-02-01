@@ -1,0 +1,4 @@
+"File","Status","Line","Message"
+"R/module_lint.R","OK",120,"No lint errors"
+"R/module_test.R","PASS",200,"All tests passed"
+"R/module_gitview.R","OK",85,"No issues found"
