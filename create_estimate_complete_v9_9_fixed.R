@@ -5,7 +5,7 @@
 # #Rstudio からexcelを直接開く
 # RStudio のコンソールで次を入力：
 # shell.exec("C:/Users/user/Desktop/test7/debugTool7/estimate_complete_v9_9_fixed.xlsx")
-
+##########未完成品事例####################
 # create_estimate_complete_v9_9_fixed.R
 # 最終版：全チェック済み・積み上げ・枠線無し（見積内訳タイトルのみ枠あり）
 
