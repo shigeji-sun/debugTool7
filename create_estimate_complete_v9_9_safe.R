@@ -6,6 +6,7 @@ source("create_estimate_complete_v9_9_safe.R")
 # #Rstudio からexcelを直接開く
 # RStudio のコンソールで次を入力：
 shell.exec("C:/Users/user/Desktop/test7/debugTool7/estimate_complete_v9_9_safe.xlsx")
+############実行不可事例#################
 # create_estimate_complete_v9_9_safe.R
 # 安定版（openxlsx 4.x 互換・stack overflow防止）
 

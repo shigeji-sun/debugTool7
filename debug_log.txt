@@ -1,0 +1,2 @@
+[2026-02-09 12:04:47] test_write OK: C:/Users/user/Desktop/test7/debugTool7/\file10e46e4c67ef.xlsx
+[2026-02-09 12:30:37] check_excel_output: C:/Users/user/Desktop/test7/debugTool7/estimate_complete_v9_12_writexl.xlsx exists= TRUE
