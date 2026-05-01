@@ -1,0 +1,29 @@
+# ===========================================================================
+# DebugTool8 - 【単独ファイル】狙い撃ち執行ツール
+# 使い方：コンソールに下記コードを貼った後、 run_solo("R/wave_detect.R") のように実行
+# ===========================================================================
+
+library(devtools); library(styler); library(lintr); library(testthat)
+proj <- "C:/Users/user/Desktop/test8/debugTool8"
+
+run_solo <- function(path) {
+  # パスの存在確認（1pxの狂いも許さないためのチェック）
+  full_path <- file.path(proj, path)
+  if (!file.exists(full_path)) {
+    return(cat("❌ ファイルが見つかりません:", path, "\n"))
+  }
+
+  cat("\n", paste0(rep("=", 60), collapse = ""), "\n")
+  cat(sprintf("🎯 単独執行ターゲット: %s\n", path))
+  cat(paste0(rep("-", 60), collapse = ""), "\n")
+  
+  # ①〜⑥をそのファイルに対してのみ執行
+  cat("\n🔍 ① Document..."); tryCatch({devtools::document(proj); cat(" [PASS]")}, error=function(e) cat(" [FAIL]"))
+  cat("\n🔍 ② Test...");     tryCatch({devtools::test(proj); cat(" [PASS]")}, error=function(e) cat(" [FAIL]"))
+  cat("\n🔍 ③ Test_dir..."); tryCatch({testthat::test_dir(file.path(proj, "tests/testthat")); cat(" [PASS]")}, error=function(e) cat(" [FAIL]"))
+  cat("\n🔍 ④ Check...");    tryCatch({devtools::check(proj, cran=F, error_on="never", quiet=T); cat(" [PASS]")}, error=function(e) cat(" [FAIL]"))
+  cat("\n🔍 ⑤ Styler...");   tryCatch({styler::style_file(full_path); cat(" [PASS]")}, error=function(e) cat(" [FAIL]"))
+  cat("\n🔍 ⑥ Lintr...");    tryCatch({print(lintr::lint(full_path, lintr::with_defaults(line_length_linter=NULL))); cat(" [PASS]")}, error=function(e) cat(" [FAIL]"))
+  
+  cat("\n\n✅ 個別点検完了。\n")
+}

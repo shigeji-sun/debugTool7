@@ -8,10 +8,15 @@ check_valid_impulse <- function(points, direction = "up") {
   if (length(points) != 6) {
     return(list(is_valid = FALSE, error_reason = "Error: データは6ポイント必要です", pattern = NA))
   }
-  
-  p0 <- points[1]; p1 <- points[2]; p2 <- points[3]; p3 <- points[4]; p4 <- points[5]; p5 <- points[6]
+
+  p0 <- points[1]
+  p1 <- points[2]
+  p2 <- points[3]
+  p3 <- points[4]
+  p4 <- points[5]
+  p5 <- points[6]
   result <- list(is_valid = TRUE, error_reason = "Valid Impulse (ルール適合)", pattern = "Impulse")
-  
+
   if (direction == "up") {
     # 絶対ルール1: 第2波の起点割れ
     if (p2 <= p0) {
@@ -20,7 +25,9 @@ check_valid_impulse <- function(points, direction = "up") {
       return(result)
     }
     # 絶対ルール2: 第3波が最短にならない
-    w1 <- abs(p1 - p0); w3 <- abs(p3 - p2); w5 <- abs(p5 - p4)
+    w1 <- abs(p1 - p0)
+    w3 <- abs(p3 - p2)
+    w5 <- abs(p5 - p4)
     if (w3 <= w1 && w3 <= w5) {
       result$is_valid <- FALSE
       result$error_reason <- "Rule Violation: 第3波が3つの推進波の中で最短になっています"
@@ -45,7 +52,9 @@ check_valid_impulse <- function(points, direction = "up") {
       result$error_reason <- "Rule Violation: 第2波が第1波の起点(p0)を上回っています"
       return(result)
     }
-    w1 <- abs(p0 - p1); w3 <- abs(p2 - p3); w5 <- abs(p4 - p5)
+    w1 <- abs(p0 - p1)
+    w3 <- abs(p2 - p3)
+    w5 <- abs(p4 - p5)
     if (w3 <= w1 && w3 <= w5) {
       result$is_valid <- FALSE
       result$error_reason <- "Rule Violation: 第3波が最短になっています"

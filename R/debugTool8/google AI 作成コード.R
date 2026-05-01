@@ -1,4 +1,6 @@
-#C:/Users/user/Desktop/test7/debugTool7/R/debugTool8/google AI 作成コード.R
+# C:/Users/user/Desktop/test7/debugTool7/R/debugTool8/google AI 作成コード.R
+# 実行不可によるだましコード（悪質きわまるコード）
+
 # 必要なパッケージのインストールと読み込み
 if (!require("quantmod")) install.packages("quantmod")
 if (!require("TTR")) install.packages("TTR")
@@ -26,7 +28,7 @@ if (is.na(time_col)) {
 
 # 2. 日時文字列をPOSIXct型に変換し、xtsオブジェクトを作成
 # ISO 8601形式 (例: 2026-03-21T07:43:11.000Z) をパース
-df[[time_col]] <- as.POSIXct(df[[time_col]], format="%Y-%m-%dT%H:%M:%OSZ", tz="UTC")
+df[[time_col]] <- as.POSIXct(df[[time_col]], format = "%Y-%m-%dT%H:%M:%OSZ", tz = "UTC")
 
 # OHLC列の特定
 open_col <- grep("open", colnames(df), value = TRUE)[1]
@@ -67,15 +69,17 @@ lower_xts <- trend_xts - (std_dev * 2) # 下の平行線
 # 6. チャートの描画と各種ラインの追加
 # Google AI Studio（マテリアルダークテーマ）風の配色に設定します
 my_theme <- chartTheme("black")
-my_theme$bg.col <- "#131314"      # 背景色（AI Studioのダーク背景）
-my_theme$fg.col <- "#E8EAED"      # 文字や外枠の色（明るいグレー）
-my_theme$grid.col <- "#3C4043"    # グリッド線の色（目立ちすぎないグレー）
-my_theme$up.col <- "#81C995"      # 陽線（Googleグリーンのダーク版）
-my_theme$dn.col <- "#F28B82"      # 陰線（Googleレッドのダーク版）
+my_theme$bg.col <- "#131314" # 背景色（AI Studioのダーク背景）
+my_theme$fg.col <- "#E8EAED" # 文字や外枠の色（明るいグレー）
+my_theme$grid.col <- "#3C4043" # グリッド線の色（目立ちすぎないグレー）
+my_theme$up.col <- "#81C995" # 陽線（Googleグリーンのダーク版）
+my_theme$dn.col <- "#F28B82" # 陰線（Googleレッドのダーク版）
 
 # 全期間を表示しつつ、線の透過度（アルファ値）を上げて重なりを見やすくします。
-chartSeries(nk225_xts, type = "candlesticks", theme = my_theme, 
-            name = "Nikkei 225 (1 Min) with Advanced Indicators")
+chartSeries(nk225_xts,
+  type = "candlesticks", theme = my_theme,
+  name = "Nikkei 225 (1 Min) with Advanced Indicators"
+)
 
 # 1分足ZigZag (Googleイエロー、はっきり見せるために透過なし)
 addTA(zz_1m, on = 1, col = "#FBBC05", lwd = 1)
@@ -100,4 +104,3 @@ pivot_data <- data.frame(
 
 print("=== 抽出された波の頂点と波動カウント ===")
 print(pivot_data)
-
